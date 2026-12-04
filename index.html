@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 <script data-goatcounter="https://dkm.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js"></script>
 <style>
   :root{--teal:#2F5D62;--teal2:#5B8E8A;--mint:#EAF3F1;--sand:#FBF6E9;--sand2:#EADFBE;--gold:#C9A961;--green:#2E7D5B;--terra:#B5543C;--ink:#26393B}
@@ -93,6 +95,10 @@
   .mk .rek{font-size:30px;font-weight:bold;letter-spacing:2px;color:var(--teal);margin:6px 0}
   .mk button{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:8px 16px;font-size:13px;font-weight:bold;cursor:pointer}
   .mk .ajak{font-style:italic;color:#555;line-height:1.7;margin:0}
+  .dl button{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:14px;font-weight:bold;cursor:pointer}
+  .dl button:disabled{opacity:.6;cursor:wait}
+  .dl .box2{border:1px solid #E3ECEA;border-radius:8px;padding:14px;margin-bottom:14px}
+  .dl .box2 p{margin:0 0 10px;font-size:13px;color:#555;line-height:1.6}
   .hnote{font-size:12px;color:#888;margin-top:6px}
   /* ===== Menu navigasi ===== */
   .layout{display:flex;align-items:flex-start;max-width:1400px;margin:0 auto}
@@ -150,6 +156,7 @@
   <a href="#bulanan"><span>🗓️</span>Ringkasan Bulanan</a>
   <a href="#maklumat"><span>📢</span>Maklumat</a>
   <a href="#hadits"><span>📖</span>Hadits Pekanan</a>
+  <a href="#unduh"><span>⬇️</span>Unduh Laporan</a>
 </nav>
 <div class="wrap">
   <div class="cards view" id="home"><span id="cardsInner" style="display:contents"></span></div>
@@ -219,6 +226,22 @@
     <div class="hnote">Nomor hadits mengikuti penomoran yang umum dipakai dan dapat berbeda antar cetakan. Teks Arab dan terjemahan sebaiknya diperiksa kembali sebelum disebarkan.</div>
   </div>
 
+  <div class="panel view dl" id="unduh">
+    <h2>Unduh Laporan Keuangan (PDF)</h2>
+    <div class="box2">
+      <b>Laporan Keuangan Bulanan</b>
+      <p>Berisi ringkasan saldo, komposisi kas, rekap pekanan, rekap per akun, dan rincian seluruh transaksi pada bulan yang dipilih, lengkap dengan kolom tanda tangan.</p>
+      <div class="filters"><label>Bulan <select id="dlBulan"></select></label>
+      <button type="button" id="dlBtnBulan">Unduh PDF Bulanan</button></div>
+    </div>
+    <div class="box2">
+      <b id="dlTahunJudul">Laporan Keuangan Tahunan</b>
+      <p id="dlTahunKet"></p>
+      <button type="button" id="dlBtnTahun">Unduh PDF Tahunan</button>
+    </div>
+    <div class="hnote" id="dlMsg"></div>
+  </div>
+
   <div class="grid view" id="grafik">
     <div class="panel"><h2>Tren Saldo Akhir per Bulan</h2><canvas id="chLine" height="230"></canvas></div>
     <div class="panel"><h2>Pemasukan vs Pengeluaran per Bulan</h2><canvas id="chBar" height="230"></canvas></div>
@@ -263,6 +286,7 @@ TRX.push([11,"Jumat 1",1,"Operasional","Infaq Jamaah via BSI 30 Okt (dicatat nov
 TRX.push([12,"Jumat 1",1,"Operasional","Infaq Jamaah via BSI Jumat 27 Nov (dicatat Desember)","Infaq Jamaah",830500,0],[12,"Jumat 1",1,"Operasional","Bagi Hasil atau Bonus Nov (dicatat Desember)","Bagi Hasil Bank",1076,0],[12,"Jumat 1",1,"Operasional","Pajak Nov (dicatat Desember)","Biaya & Pajak Bank",0,215],[12,"Jumat 1",1,"Operasional","Takjil Kudapan tgl 23-27 Nov","Takjil & Kudapan",0,1250000],[12,"Jumat 1",1,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[12,"Jumat 1",1,"Operasional","Belanja Tripanca botol 220 30 dus","Perlengkapan & Konsumsi",0,750000],[12,"Jumat 1",1,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[12,"Jumat 1",1,"Operasional","Kotak Amal Tromol Jumat 27 Nov","Kotak Amal Tromol Jumat",680000,0],[12,"Jumat 1",2,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[12,"Jumat 1",2,"Operasional","By. Adm. BSINet NOV 26","Biaya & Pajak Bank",0,10000],[12,"Jumat 1",3,"Operasional","Biaya Administrasi Bank","Biaya & Pajak Bank",0,11000],[12,"Jumat 1",3,"Operasional","Infaq Jamaah via BSI (tgl 1-3 Des)","Infaq Jamaah",211000,0],[12,"Jumat 1",3,"Operasional","Infaq dari Pegawai KPP Madya Balam Desember 2026","Infaq Pegawai",4050000,0],[12,"Jumat 1",3,"Operasional","Kafalah Khatib Jumat 4 Des 2026","Kafalah Khatib Jumat",0,500000]);
 TRX.push();
 // DATA-END
+const TAHUN_TUTUP = false; // ubah ke true setelah tutup buku akhir tahun (judul berubah menjadi Laporan Akhir Tahun)
 const TGL_INPUT = "4 Desember 2026"; // tanggal terakhir data diinput/diperbarui
 // ▲▲ ------------------------------------------------------------------ ▲▲
 
@@ -434,6 +458,126 @@ document.getElementById("tbl").innerHTML =
   sJ.addEventListener("change", ()=>{ selAcc=null; render(); });
 
   fillPekan(); render();
+})();
+</script>
+<script>
+// ===== Unduh laporan PDF (dibuat di browser dengan jsPDF) =====
+(function(){
+  const NAMA="Masjid Sholahuddin", INST="Kanwil DJP Bengkulu dan Lampung";
+  const TEAL=[47,93,98], GOLD=[201,169,97];
+  const fm = n => (n<0?"(":"")+Math.abs(Math.round(n)).toLocaleString("id-ID")+(n<0?")":"");
+  const dash = n => n ? fm(n) : "-";
+  const selB=document.getElementById("dlBulan"), msg=document.getElementById("dlMsg");
+  selB.innerHTML=B.map(x=>`<option>${x.m}</option>`).join(""); selB.value=last.m;
+  const tahun=(B[0]&&B[0].m.split(" ")[1])||"2026";
+  const judulT=TAHUN_TUTUP?"Laporan Keuangan Akhir Tahun "+tahun:"Laporan Keuangan Tahunan "+tahun+" (Sementara)";
+  document.getElementById("dlTahunJudul").textContent=judulT;
+  document.getElementById("dlTahunKet").textContent=TAHUN_TUTUP
+    ? "Laporan akhir tahun "+tahun+" seluruh bulan: ringkasan bulanan, komposisi kas, dan rekap per akun."
+    : "Laporan sementara s/d "+DATA.update+". Setelah tutup tahun, laporan ini otomatis berjudul Laporan Akhir Tahun.";
+  function ok(){ if(window.jspdf && window.jspdf.jsPDF && (new window.jspdf.jsPDF()).autoTable) return true;
+    msg.textContent="Pustaka PDF belum termuat. Periksa koneksi internet lalu muat ulang halaman."; return false; }
+  function kop(doc,judul,sub){
+    const W=doc.internal.pageSize.getWidth();
+    doc.setFillColor(...TEAL); doc.rect(0,0,W,26,"F");
+    doc.setTextColor(255); doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.text("LAPORAN KEUANGAN "+NAMA.toUpperCase(),W/2,11,{align:"center"});
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.text(INST,W/2,17,{align:"center"});
+    doc.setTextColor(38,57,59); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(judul,W/2,36,{align:"center"});
+    doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(100); doc.text(sub,W/2,42,{align:"center"});
+    doc.setTextColor(0); return 48;
+  }
+  function h(doc,y,t){ if(y>265){doc.addPage();y=18;} doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.setTextColor(...TEAL); doc.text(t,14,y); doc.setTextColor(0); return y+2; }
+  const base={theme:"grid",styles:{fontSize:8.5,cellPadding:1.8,lineColor:[210,220,218],lineWidth:.1},headStyles:{fillColor:TEAL,textColor:255,halign:"center"},
+    footStyles:{fillColor:[234,243,241],textColor:[38,57,59],fontStyle:"bold"},margin:{left:14,right:14}};
+  const R={halign:"right"};
+  function after(doc){ return doc.lastAutoTable.finalY+8; }
+  function ttd(doc,y,tgl){
+    if(y>235){doc.addPage();y=20;}
+    const W=doc.internal.pageSize.getWidth();
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(0);
+    doc.text("Bengkulu/Bandar Lampung, "+tgl,W-14,y,{align:"right"});
+    doc.text("Mengetahui,",40,y+7,{align:"center"}); doc.text("Dibuat oleh,",W-45,y+7,{align:"center"});
+    doc.text("Ketua DKM",40,y+13,{align:"center"}); doc.text("Bendahara",W-45,y+13,{align:"center"});
+    doc.line(20,y+40,62,y+40); doc.line(W-66,y+40,W-24,y+40);
+    doc.setFontSize(8); doc.setTextColor(120); doc.text("(nama jelas & tanda tangan)",41,y+44,{align:"center"}); doc.text("(nama jelas & tanda tangan)",W-45,y+44,{align:"center"});
+  }
+  function foot(doc){
+    const n=doc.internal.getNumberOfPages(), W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight();
+    for(let i=1;i<=n;i++){ doc.setPage(i); doc.setFontSize(8); doc.setTextColor(130);
+      doc.text(NAMA+" - "+INST+" | dicetak "+new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}),14,H-8);
+      doc.text("Halaman "+i+" / "+n,W-14,H-8,{align:"right"}); }
+  }
+  function perAkun(list){
+    const m={}; list.forEach(x=>{const k=x[5]; m[k]=m[k]||[0,0]; m[k][0]+=x[6]; m[k][1]+=x[7];});
+    return Object.entries(m).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1]));
+  }
+  function tabelAkun(doc,y,list){
+    const rows=perAkun(list); let ti=0,to=0; rows.forEach(r=>{ti+=r[1][0];to+=r[1][1];});
+    doc.autoTable({...base,startY:y,head:[["Akun","Pemasukan (Rp)","Pengeluaran (Rp)"]],
+      body:rows.map(r=>[r[0],{content:dash(r[1][0]),styles:R},{content:dash(r[1][1]),styles:R}]),
+      foot:[["TOTAL",{content:fm(ti),styles:R},{content:fm(to),styles:R}]],columnStyles:{0:{cellWidth:90}}});
+    return after(doc);
+  }
+  function komposisi(doc,y,m){
+    doc.autoTable({...base,startY:y,head:[["Jenis Kas","Saldo Akhir (Rp)"]],
+      body:[["Kas Operasional Masjid",{content:fm(m.ko),styles:R}],["Kas Santunan Yatim & Sosial",{content:fm(m.ks),styles:R}],["Kas Kegiatan Dunia Islam",{content:fm(m.kd),styles:R}]],
+      foot:[["JUMLAH",{content:fm(m.ko+m.ks+m.kd),styles:R}]],columnStyles:{0:{cellWidth:90}}});
+    return after(doc);
+  }
+  function bulanan(nama){
+    const idx=B.findIndex(x=>x.m===nama), m=B[idx]; if(idx<0) return;
+    const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+    const trx=TRX.filter(x=>x[0]===idx+1).sort((a,b)=>a[2]-b[2]);
+    let y=kop(doc,"Laporan Keuangan Bulan "+m.m,"Periode 1 s/d akhir "+m.m+" | Data per "+TGL_INPUT);
+    y=h(doc,y,"A. Ringkasan Kas");
+    doc.autoTable({...base,startY:y,body:[
+      ["Saldo awal bulan",{content:fm(m.sa),styles:R}],["Total pemasukan",{content:"+ "+fm(m.in),styles:{...R,textColor:[46,125,91]}}],
+      ["Total pengeluaran",{content:"- "+fm(m.out),styles:{...R,textColor:[181,84,60]}}]],
+      foot:[["SALDO AKHIR BULAN",{content:fm(m.ak),styles:R}]],columnStyles:{0:{cellWidth:90}}});
+    y=after(doc);
+    y=h(doc,y,"B. Komposisi Kas Akhir Bulan"); y=komposisi(doc,y,m);
+    y=h(doc,y,"C. Rekap Pekanan (Jumatan)");
+    const wk=P.filter(x=>x.m===nama);
+    doc.autoTable({...base,startY:y,head:[["Pekan","Saldo Awal","Pemasukan","Pengeluaran","Saldo Akhir"]],
+      body:wk.map(x=>[x.p+" ("+x.lb.replace("Saldo per ","s/d ")+")",{content:fm(x.sa),styles:R},{content:dash(x.in),styles:R},{content:dash(x.out),styles:R},{content:fm(x.ak),styles:R}]),
+      columnStyles:{0:{cellWidth:62}}});
+    y=after(doc);
+    y=h(doc,y,"D. Rekap Pemasukan & Pengeluaran per Akun"); y=tabelAkun(doc,y,trx);
+    y=h(doc,y,"E. Rincian Transaksi");
+    const ti=trx.reduce((a,x)=>a+x[6],0), to=trx.reduce((a,x)=>a+x[7],0);
+    doc.autoTable({...base,startY:y,styles:{...base.styles,fontSize:7.5},
+      head:[["Tgl","Jenis Kas","Uraian","Akun","Masuk","Keluar"]],
+      body:trx.map(x=>[x[2],x[3],x[4],x[5],{content:dash(x[6]),styles:R},{content:dash(x[7]),styles:R}]),
+      foot:[[{content:"TOTAL ("+trx.length+" transaksi)",colSpan:4},{content:fm(ti),styles:R},{content:fm(to),styles:R}]],
+      columnStyles:{0:{cellWidth:9,halign:"center"},1:{cellWidth:24},2:{cellWidth:"auto"},3:{cellWidth:30},4:{cellWidth:20},5:{cellWidth:20}}});
+    ttd(doc,after(doc)+4,"........ "+m.m);
+    foot(doc); doc.save("Laporan-Keuangan-Masjid-Sholahuddin-"+m.m.replace(" ","-")+".pdf");
+  }
+  function tahunan(){
+    const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+    const per=TAHUN_TUTUP?"Periode 1 Januari s/d 31 Desember "+tahun:"Periode 1 Januari s/d akhir "+last.m+" (sementara)";
+    let y=kop(doc,judulT.replace(/ \(Sementara\)/,""),per+" | Data per "+TGL_INPUT);
+    y=h(doc,y,"A. Ringkasan Tahun");
+    doc.autoTable({...base,startY:y,body:[
+      ["Saldo awal tahun",{content:fm(B[0].sa),styles:R}],["Total pemasukan",{content:"+ "+fm(totIn),styles:{...R,textColor:[46,125,91]}}],
+      ["Total pengeluaran",{content:"- "+fm(totOut),styles:{...R,textColor:[181,84,60]}}],
+      ["Selisih ("+(totIn>=totOut?"surplus":"defisit")+")",{content:fm(totIn-totOut),styles:R}]],
+      foot:[["SALDO AKHIR",{content:fm(last.ak),styles:R}]],columnStyles:{0:{cellWidth:90}}});
+    y=after(doc);
+    y=h(doc,y,"B. Komposisi Kas Akhir Periode"); y=komposisi(doc,y,last);
+    y=h(doc,y,"C. Ringkasan Bulanan");
+    doc.autoTable({...base,startY:y,head:[["Bulan","Saldo Awal","Pemasukan","Pengeluaran","Selisih","Saldo Akhir"]],
+      body:B.map(x=>[x.m,{content:fm(x.sa),styles:R},{content:fm(x.in),styles:R},{content:fm(x.out),styles:R},{content:fm(x.in-x.out),styles:R},{content:fm(x.ak),styles:R}]),
+      foot:[["TOTAL",{content:fm(B[0].sa),styles:R},{content:fm(totIn),styles:R},{content:fm(totOut),styles:R},{content:fm(totIn-totOut),styles:R},{content:fm(last.ak),styles:R}]]});
+    y=after(doc);
+    y=h(doc,y,"D. Rekap Pemasukan & Pengeluaran per Akun (Setahun)"); y=tabelAkun(doc,y,TRX);
+    ttd(doc,y+4,"........ "+tahun);
+    foot(doc); doc.save("Laporan-Keuangan-Masjid-Sholahuddin-"+(TAHUN_TUTUP?"Akhir-Tahun-":"Tahunan-Sementara-")+tahun+".pdf");
+  }
+  function run(btn,fn){ btn.onclick=function(){ msg.textContent=""; if(!ok()) return; btn.disabled=true;
+    try{ fn(); msg.textContent="PDF berhasil dibuat."; }catch(e){ msg.textContent="Gagal membuat PDF: "+e.message; } btn.disabled=false; }; }
+  run(document.getElementById("dlBtnBulan"),()=>bulanan(selB.value));
+  run(document.getElementById("dlBtnTahun"),tahunan);
 })();
 </script>
 <script>
