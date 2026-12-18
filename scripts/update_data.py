@@ -2,7 +2,7 @@
 """Ambil data dashboard dari Excel (sheet 'Data Dashboard Kas', A84:A97),
 validasi, lalu ganti blok DATA-START..DATA-END di index.html.
 Keluar dengan kode != 0 (tanpa mengubah file) jika validasi gagal."""
-import json, re, sys
+import json, os, re, sys
 from datetime import datetime, timedelta, timezone
 from openpyxl import load_workbook
 
@@ -46,6 +46,21 @@ if not bulan: fail("daftar bulan kosong")
 if not trx: fail("tidak ada transaksi")
 for t in trx:
     if len(t) != 8: fail(f"baris transaksi tidak 8 kolom: {t}")
+tahun = {b["m"].split(" ")[-1] for b in bulan}
+if len(tahun) != 1:
+    fail(f"data berisi lebih dari satu tahun: {sorted(tahun)} (satu workbook = satu tahun buku)")
+tahun = tahun.pop()
+if not bulan[0]["m"].startswith("Januari"):
+    fail(f"bulan pertama harus Januari {tahun}, bukan {bulan[0]['m']}")
+# sambungan antar tahun: saldo awal Januari = saldo akhir Desember tahun lalu (dari arsip)
+arsip = os.path.join(os.path.dirname(os.path.abspath(HTML)), "arsip", f"{int(tahun)-1}.html")
+if os.path.exists(arsip):
+    ma = re.search(r"const DATA = (\{.*?\});\n", open(arsip, encoding="utf-8").read(), re.S)
+    if ma:
+        ak_lalu = json.loads(ma.group(1))["bulan"][-1]["ak"]
+        if abs(bulan[0]["sa"] - ak_lalu) > 2:
+            print(f"PERINGATAN: saldo awal Januari {tahun} ({bulan[0]['sa']}) tidak sama dengan "
+                  f"saldo akhir Desember {int(tahun)-1} di arsip ({ak_lalu}). Periksa workbook.")
 prev = None
 for i, b in enumerate(bulan, start=1):
     if abs(b["ko"] + b["ks"] + b["kd"] - b["ak"]) > 2:
