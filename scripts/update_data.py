@@ -80,6 +80,11 @@ pat = re.compile(r"(// DATA-START\n).*?(\n// DATA-END)", re.S)
 if not pat.search(html):
     fail("penanda DATA-START/DATA-END tidak ditemukan di index.html")
 out = pat.sub(lambda m: m.group(1) + new_block + m.group(2), html, count=1)
+mo = re.search(r'const DATA = \{"update":"[^"]* (\d{4})"', html)
+if mo and mo.group(1) != tahun:
+    # data tahun baru: laporan tahunan kembali berstatus sementara
+    out = re.sub(r"const TAHUN_TUTUP = (?:true|false);", "const TAHUN_TUTUP = false;", out, count=1)
+    print(f"Tahun buku berganti {mo.group(1)} -> {tahun}: TAHUN_TUTUP = false")
 if out == html:
     print("Tidak ada perubahan data."); sys.exit(0)
 BULAN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"]

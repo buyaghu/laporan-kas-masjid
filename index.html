@@ -588,8 +588,9 @@ document.getElementById("tbl").innerHTML =
     try{ fn(); msg.textContent="PDF berhasil dibuat."; }catch(e){ msg.textContent="Gagal membuat PDF: "+e.message; } btn.disabled=false; }; }
   run(document.getElementById("dlBtnBulan"),()=>bulanan(selB.value));
   run(document.getElementById("dlBtnTahun"),tahunan);
-  if(ARSIP.length){ document.getElementById("dlArsip").style.display="";
-    document.getElementById("dlArsipList").innerHTML=ARSIP.slice().sort().reverse().map(t=>'<a class="arsipBtn" href="arsip/'+t+'.html">Laporan '+t+'</a>').join(" "); }
+  const arsipLain=ARSIP.filter(t=>t!==TAHUN); // tahun berjalan tidak perlu tombol arsip
+  if(arsipLain.length){ document.getElementById("dlArsip").style.display="";
+    document.getElementById("dlArsipList").innerHTML=arsipLain.slice().sort().reverse().map(t=>'<a class="arsipBtn" href="arsip/'+t+'.html">Laporan '+t+'</a>').join(" "); }
 })();
 </script>
 <script>

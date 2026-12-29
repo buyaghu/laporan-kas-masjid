@@ -7,7 +7,8 @@ Usage: tutup_tahun.py [index.html]
    sudah lengkap 12 bulan.
 2. Salin index.html ke arsip/<tahun>.html dengan TAHUN_TUTUP = true, menu
    Maklumat dan Hadits disembunyikan, dan diberi banner "Arsip".
-3. Tambahkan <tahun> ke daftar ARSIP di index.html (tombol di menu Unduh Laporan).
+3. Tambahkan <tahun> ke daftar ARSIP di index.html (tombol di menu Unduh Laporan)
+   dan set TAHUN_TUTUP = true di index.html (judul: Laporan Akhir Tahun).
 
 Setelah itu index.html siap diisi data tahun baru (update_data.py) seperti biasa.
 """
@@ -58,5 +59,8 @@ m2 = re.search(r"const ARSIP = \[([^\]]*)\];", html)
 if not m2: fail("baris const ARSIP tidak ditemukan di index.html")
 daftar = sorted(set(json.loads("[" + m2.group(1) + "]")) | {tahun})
 html = html.replace(m2.group(0), "const ARSIP = " + json.dumps(daftar) + ";", 1)
+# halaman utama tetap menampilkan tahun ini (sudah final) sampai data tahun baru masuk;
+# update_data.py mengembalikan TAHUN_TUTUP ke false saat data tahun baru dipasang.
+html = re.sub(r"const TAHUN_TUTUP = (?:true|false);", "const TAHUN_TUTUP = true;", html, count=1)
 open(HTML, "w", encoding="utf-8").write(html)
 print(f"OK: arsip/{tahun}.html dibuat; ARSIP = {daftar}")
