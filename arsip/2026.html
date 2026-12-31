@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Saldo Kas Masjid Sholahuddin - Arsip 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+<script data-goatcounter="https://dkm.goatcounter.com/count" data-goatcounter-settings='{"no_onload":true}' async src="//gc.zgo.at/count.js"></script>
+<style>
+  :root{--teal:#2F5D62;--teal2:#5B8E8A;--mint:#EAF3F1;--sand:#FBF6E9;--sand2:#EADFBE;--gold:#C9A961;--green:#2E7D5B;--terra:#B5543C;--ink:#26393B}
+  *{box-sizing:border-box}
+  .arsipBtn{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;font-size:13px}
+  button,select,input{font-family:inherit}
+  h1,h2{letter-spacing:.2px}
+  td,.card b,.rek{font-variant-numeric:tabular-nums}
+  body{margin:0;font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#F4F7F6;color:var(--ink)}
+  header{background:var(--teal);color:#fff;padding:16px 28px;display:flex;align-items:center;gap:18px}
+  header .logo{width:78px;height:auto;flex:none}
+  header h1{margin:0;font-size:24px;letter-spacing:.5px}
+  header p{margin:6px 0 0;color:#BFE0DB;font-style:italic;font-size:13px}
+  .wrap{max-width:1150px;margin:0 auto;padding:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{background:#fff;border-radius:10px;padding:16px;text-align:center;border-top:5px solid var(--c);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .card small{display:block;color:var(--teal2);font-weight:bold;font-size:11px;letter-spacing:.6px}
+  .card b{display:block;font-size:26px;margin:8px 0;color:var(--c)}
+  .card i{color:#888;font-size:11px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+  @media(max-width:850px){.grid{grid-template-columns:1fr}}
+  .panel{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .panel h2{margin:0 0 12px;font-size:16px;color:var(--teal);border-bottom:2px solid var(--gold);padding-bottom:6px}
+  select{padding:7px 10px;border:2px solid var(--gold);background:#FFF4CC;border-radius:6px;font-weight:bold;color:#1F4E79;margin-right:8px}
+  .row{display:flex;justify-content:space-between;padding:10px 12px;background:var(--mint);border-bottom:1px solid #CFE3DF;font-weight:bold}
+  .row.tot{background:var(--sand2);color:#5A4A1E;font-size:17px;border-top:2px solid var(--gold);border-bottom:2px solid var(--teal)}
+  .in{color:var(--green)} .out{color:var(--terra)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{background:var(--teal2);color:#fff;padding:8px}
+  td{padding:7px 8px;border-bottom:1px solid #DCE8E6;text-align:right}
+  td:first-child{text-align:left}
+  tr:nth-child(even) td{background:#F4F9F8}
+  tfoot td{background:var(--sand2);font-weight:bold;color:#5A4A1E}
+  .komp td{background:var(--sand)!important}
+  footer{text-align:center;color:#999;font-size:11px;padding:20px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+  .filters label{font-size:12px;font-weight:bold;color:var(--teal2)}
+  .filters label select{margin:0 0 0 6px}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #rcTrx{min-width:760px}
+  td.txt,th.txt{text-align:left}
+  tr.grp td{background:var(--mint)!important;font-weight:bold;text-align:left;letter-spacing:.5px}
+  tr.sub td{background:var(--sand2)!important;font-weight:bold;color:#5A4A1E}
+  tr.sel td{background:#FFF4CC!important}
+  .lnk{cursor:pointer;color:var(--teal);text-decoration:underline;text-underline-offset:2px}
+  .chip{display:inline-block;margin-left:8px;padding:2px 8px;background:var(--sand);border:1px solid var(--gold);border-radius:12px;font-size:12px;font-weight:normal;color:#5A4A1E}
+  .chip a{color:var(--terra);text-decoration:none;font-weight:bold;margin-left:4px}
+  .sub-h{margin:18px 0 8px;font-size:14px;font-weight:bold;color:var(--teal)}
+  table.wk{font-size:15px;border:1px solid #CFE3DF;border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden}
+  table.wk th{text-align:left;padding:10px 14px;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+  table.wk th:last-child{text-align:right}
+  table.wk td{padding:13px 14px;font-weight:bold;border-bottom:1px solid #CFE3DF;vertical-align:middle}
+  table.wk td:first-child{text-align:left}
+  table.wk td:last-child{text-align:right;white-space:nowrap;border-left:2px solid #CFE3DF;width:38%;font-variant-numeric:tabular-nums}
+  table.wk tr.r0 td{background:var(--mint)}
+  table.wk tr.r1 td{background:#E6F3EC}
+  table.wk tr.r2 td{background:#FAEBE6}
+  table.wk tfoot td{background:var(--sand2);color:#5A4A1E;font-size:16px;border-top:2px solid var(--gold);border-bottom:none}
+  #tbl{min-width:640px}
+  #tbl td:first-child,#tbl th:first-child{white-space:nowrap}
+  .view{display:none}
+  .view.on{display:block}
+  .view.cards.on{display:grid}
+  .view.grid.on{display:grid}
+  .view.panel{margin-top:0!important}
+  .view.grid,.view.cards{margin-top:0}
+  .view.cards{grid-template-columns:repeat(2,1fr);gap:18px}
+  .view.cards .card{padding:42px 20px}
+  .view.cards .card small{font-size:13px}
+  .view.cards .card b{font-size:40px;margin:14px 0}
+  .view.cards .card i{font-size:13px}
+  @media(max-width:520px){.view.cards{grid-template-columns:1fr}.view.cards .card{padding:28px 16px}.view.cards .card b{font-size:32px}}
+  .hd{margin-bottom:18px}
+  .hd .ar{direction:rtl;text-align:right;font-family:"Amiri","Scheherazade New","Traditional Arabic","Noto Naskh Arabic",serif;font-size:26px;line-height:2.1;color:var(--teal);background:var(--sand);border-radius:8px;padding:10px 16px;margin:0 0 12px}
+  .hd .tr{margin:0 0 10px;line-height:1.7;font-size:15px}
+  .hd .sn{margin:0 0 8px;font-size:13px;line-height:1.6;color:#555;background:#f7f4ec;border-left:3px solid var(--gold);padding:6px 10px;border-radius:4px}
+  .hd .src{font-size:12px;font-weight:bold;color:var(--teal2)}
+  .hd .no{display:inline-block;background:var(--gold);color:#26393B;font-weight:bold;border-radius:12px;padding:2px 10px;font-size:12px;margin-bottom:8px}
+  .mk{max-width:720px;margin:0 auto;text-align:center}
+  .mk .tgl{display:inline-block;background:var(--teal);color:#fff;border-radius:20px;padding:8px 20px;font-weight:bold;font-size:15px;margin:4px 0 14px}
+  .mk .msj{font-size:20px;font-weight:bold;color:var(--teal);margin:0 0 18px}
+  .mk .box{background:var(--sand);border:1px solid var(--gold);border-radius:10px;padding:16px;margin:0 0 16px;line-height:1.8}
+  .mk .box b{color:var(--teal)}
+  .mk .rek{font-size:30px;font-weight:bold;letter-spacing:2px;color:var(--teal);margin:6px 0}
+  .mk button{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:8px 16px;font-size:13px;font-weight:bold;cursor:pointer}
+  .mk .ajak{font-style:italic;color:#555;line-height:1.7;margin:0}
+  .dl button{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:14px;font-weight:bold;cursor:pointer}
+  .dl button:disabled{opacity:.6;cursor:wait}
+  .dl .box2{border:1px solid #E3ECEA;border-radius:8px;padding:14px;margin-bottom:14px}
+  .dl .box2 p{margin:0 0 10px;font-size:13px;color:#555;line-height:1.6}
+  .hnote{font-size:12px;color:#888;margin-top:6px}
+  /* ===== Menu navigasi ===== */
+  .layout{display:flex;align-items:flex-start;max-width:1400px;margin:0 auto}
+  .layout .wrap{flex:1;min-width:0;margin:0}
+  nav.menu{position:sticky;top:0;align-self:flex-start;width:220px;flex:none;padding:20px 0 20px 16px;max-height:100vh;overflow-y:auto}
+  nav.menu a{display:flex;align-items:center;gap:10px;padding:11px 14px;margin-bottom:4px;border-radius:8px;color:var(--teal);text-decoration:none;font-size:14px;font-weight:bold;border-left:4px solid transparent}
+  nav.menu a:hover{background:var(--mint)}
+  nav.menu a.active{background:#fff;border-left-color:var(--gold);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  nav.menu a span{font-size:16px}
+  @media(max-width:900px){
+    .layout{display:block}
+    nav.menu{position:sticky;top:0;z-index:20;width:auto;max-height:none;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 12px;background:var(--teal);-webkit-overflow-scrolling:touch}
+    nav.menu a{flex:none;margin:0;padding:8px 12px;color:#fff;border-left:0;border-radius:18px;font-size:13px;white-space:nowrap}
+    nav.menu a:hover{background:rgba(255,255,255,.15)}
+    nav.menu a.active{background:var(--gold);color:#26393B;box-shadow:none}
+    header{padding:14px 16px}
+    header .logo{width:56px}
+    header h1{font-size:18px}
+  }
+  #maklumat,#hadits{display:none!important}
+  .arsipBar{background:var(--gold);color:var(--ink);text-align:center;padding:8px 12px;font-weight:600;font-size:14px}
+  .arsipBar a{color:var(--teal);margin-left:8px}
+</style>
+</head>
+<body>
+<div class="arsipBar">Arsip laporan tahun 2026 (sudah tutup buku). <a href="../">Lihat laporan tahun berjalan →</a></div>
+<header>
+  <svg class="logo" viewBox="0 0 120 100" aria-label="Sketsa masjid" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 6 C57 9 57 14 60 16 C56 16 53 13 53 9.5 C53 5 57 2.5 60 6 Z" stroke-width="1.6"/>
+    <path d="M60 18 V26"/>
+    <path d="M33 62 C32 40 46 28 60 26 C74 28 88 40 87 62"/>
+    <path d="M38 55 C42 46 50 40 60 38" stroke-width="1.2" opacity=".6"/>
+    <path d="M30 62 H90"/>
+    <path d="M30 62 V90 M90 62 V90 M30 90 H90"/>
+    <path d="M52 90 V76 C52 69 68 69 68 76 V90"/>
+    <path d="M36 76 V70 C36 66 44 66 44 70 V76 Z M76 76 V70 C76 66 84 66 84 70 V76 Z" stroke-width="1.4"/>
+    <path d="M12 90 V44 L16 36 L20 44 V90"/>
+    <path d="M16 36 V28 M13.5 28 H18.5"/>
+    <path d="M12 56 H20 M12 70 H20" stroke-width="1.4"/>
+    <path d="M100 90 V44 L104 36 L108 44 V90"/>
+    <path d="M104 36 V28 M101.5 28 H106.5"/>
+    <path d="M100 56 H108 M100 70 H108" stroke-width="1.4"/>
+    <path d="M6 90 H114"/>
+    <path d="M8 94 L22 94 M36 95 L60 95 M76 94 L112 94" stroke-width="1" opacity=".5"/>
+  </svg>
+  <div class="ht">
+    <h1>LAPORAN SALDO KAS MASJID SHOLAHUDDIN</h1>
+    <p>Kanwil DJP Bengkulu dan Lampung • Tahun <span class="thn"></span> • Data s/d <span id="upd"></span></p>
+    <p>Update terakhir: <span id="updtgl"></span></p>
+    <p id="hitsWrap" style="display:none">👁️ Total kunjungan: <b id="hits"></b></p>
+  </div>
+</header>
+<div class="layout">
+<nav class="menu" id="menu">
+  <a href="#home"><span>🏠</span>Beranda</a>
+  <a href="#pekanan"><span>📅</span>Kas Pekanan</a>
+  <a href="#grafik"><span>📈</span>Grafik</a>
+  <a href="#rincian"><span>🧾</span>Rincian Akun</a>
+  <a href="#bulanan"><span>🗓️</span>Ringkasan Bulanan</a>
+  <a href="#maklumat" hidden><span>📢</span>Maklumat</a>
+  <a href="#hadits" hidden><span>📖</span>Hadits Pekanan</a>
+  <a href="#unduh"><span>⬇️</span>Unduh Laporan</a>
+</nav>
+<div class="wrap">
+  <div class="cards view" id="home"><span id="cardsInner" style="display:contents"></span></div>
+
+  <div class="grid view" id="pekanan">
+    <div class="panel">
+      <h2>Laporan Saldo Kas Pekanan (Jumatan)</h2>
+      <select id="selM"></select><select id="selP"></select>
+      <div id="weekly" style="margin-top:14px"></div>
+    </div>
+    <div class="panel">
+      <h2 id="kompTitle">Komposisi Kas</h2>
+      <table class="komp" id="komp"></table>
+      <canvas id="chDonut" height="190" style="margin-top:10px"></canvas>
+    </div>
+  </div>
+
+  <div class="panel view" id="maklumat">
+    <h2>Maklumat</h2>
+    <div class="mk">
+      <div class="tgl">Info Sholat Jum'at, 18 Desember 2026 / 9 Rajab 1448 H</div>
+      <p class="msj">🕌 Masjid Sholahuddin<br>Kanwil DJP Bengkulu dan Lampung</p>
+      <div class="box">
+        <b>Khotib dan Imam</b><br>Ust. Ahmad Ghofur<br>
+        <b>🕛 Waktu Dzuhur/Jum'at</b><br>11.58 WIB
+      </div>
+      <div class="box">
+        Salurkan infaq, shodaqoh, dan jariyah terbaik Anda untuk operasional masjid &amp; dakwah Islam melalui rekening:
+        <div><b>Bank Syariah Indonesia</b></div>
+        <div class="rek" id="rekNo">7676766566</div>
+        <div>a.n Masjid Sholahuddin</div>
+        <div style="margin-top:10px"><button type="button" id="rekCopy">Salin nomor rekening</button></div>
+      </div>
+      <p class="ajak">Menghimbau dan mengajak jamaah sekalian untuk dapat mengikuti Sholat Jum'at di Masjid Sholahuddin.</p>
+      <p class="ajak" style="font-style:italic;border-top:1px dashed #ccc;padding-top:10px">&ldquo;Wahai orang-orang yang beriman! Apabila telah diseru untuk melaksanakan sholat pada hari Jum'at, maka SEGERALAH kamu mengingat Allah dan tinggalkanlah jual beli. Yang demikian itu lebih baik bagimu jika kamu mengetahui.&rdquo;<br><b>QS. Al-Jumu'ah: 9</b></p>
+    </div>
+  </div>
+
+  <div class="panel view" id="hadits">
+    <h2>Hadits Pekanan: Puasa Sunnah di Bulan Rajab Sesuai Tuntunan Nabi</h2>
+    <p style="margin:0 0 16px;color:var(--teal2);font-size:13px;font-style:italic">Pekan Jumat, 18 Desember 2026 / 9 Rajab 1448 H • Tiga hadits shahih riwayat Bukhari dan Muslim</p>
+
+    <div class="hd">
+      <span class="no">Hadits 1</span>
+      <p class="ar">«كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَصُومُ حَتَّى نَقُولَ: لَا يُفْطِرُ، وَيُفْطِرُ حَتَّى نَقُولَ: لَا يَصُومُ»</p>
+      <p class="sn"><b>Sanad:</b> Abu Bakr bin Abi Syaibah, dari Abdullah bin Numair, dari Utsman bin Hakim al-Anshari, dari Sa'id bin Jubair, dari Abdullah bin Abbas radhiyallahu 'anhuma.</p>
+      <p class="tr">Utsman bin Hakim al-Anshari berkata: Aku bertanya kepada Sa'id bin Jubair tentang puasa Rajab, dan saat itu kami berada di bulan Rajab. Ia menjawab: Aku mendengar Ibnu Abbas radhiyallahu 'anhuma berkata: &ldquo;Rasulullah shallallahu 'alaihi wa sallam biasa berpuasa hingga kami mengira beliau tidak akan berbuka, dan beliau berbuka hingga kami mengira beliau tidak akan berpuasa.&rdquo; <i>(Faedah: puasa sunnah di bulan Rajab boleh dilakukan sebagaimana di bulan lainnya, tanpa mengkhususkan amalan tertentu yang tidak ada tuntunannya.)</i></p>
+      <div class="src">Diriwayatkan oleh Imam Muslim no. 1157.</div>
+    </div>
+
+    <div class="hd">
+      <span class="no">Hadits 2</span>
+      <p class="ar">«مَنْ صَامَ يَوْمًا فِي سَبِيلِ اللَّهِ، بَعَّدَ اللَّهُ وَجْهَهُ عَنِ النَّارِ سَبْعِينَ خَرِيفًا»</p>
+      <p class="sn"><b>Sanad:</b> Ishaq bin Nashr, dari Abdurrazzaq, dari Ibnu Juraij, dari Yahya bin Sa'id dan Suhail bin Abi Shalih, dari an-Nu'man bin Abi 'Ayyasy, dari Abu Sa'id al-Khudri radhiyallahu 'anhu, dari Nabi shallallahu 'alaihi wa sallam.</p>
+      <p class="tr">Dari Abu Sa'id al-Khudri radhiyallahu 'anhu, Nabi shallallahu 'alaihi wa sallam bersabda: &ldquo;Barangsiapa berpuasa satu hari di jalan Allah, niscaya Allah menjauhkan wajahnya dari neraka sejauh perjalanan tujuh puluh tahun.&rdquo;</p>
+      <div class="src">Diriwayatkan oleh Imam Bukhari no. 2840 dan Imam Muslim no. 1153.</div>
+    </div>
+
+    <div class="hd">
+      <span class="no">Hadits 3</span>
+      <p class="ar">«كَانَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ يَصُومُ حَتَّى نَقُولَ لَا يُفْطِرُ، وَيُفْطِرُ حَتَّى نَقُولَ لَا يَصُومُ، فَمَا رَأَيْتُ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ اسْتَكْمَلَ صِيَامَ شَهْرٍ إِلَّا رَمَضَانَ، وَمَا رَأَيْتُهُ أَكْثَرَ صِيَامًا مِنْهُ فِي شَعْبَانَ»</p>
+      <p class="sn"><b>Sanad:</b> Abdullah bin Yusuf, dari Malik bin Anas, dari Abu an-Nadhr, dari Abu Salamah bin Abdirrahman, dari Aisyah radhiyallahu 'anha.</p>
+      <p class="tr">Aisyah radhiyallahu 'anha berkata: &ldquo;Rasulullah shallallahu 'alaihi wa sallam biasa berpuasa hingga kami mengira beliau tidak akan berbuka, dan beliau berbuka hingga kami mengira beliau tidak akan berpuasa. Aku tidak pernah melihat Rasulullah shallallahu 'alaihi wa sallam menyempurnakan puasa sebulan penuh kecuali di bulan Ramadhan, dan aku tidak pernah melihat beliau lebih banyak berpuasa (sunnah) daripada di bulan Sya'ban.&rdquo; <i>(Rajab menjadi waktu yang baik untuk membiasakan diri berpuasa sebagai persiapan menyambut Sya'ban dan Ramadhan.)</i></p>
+      <div class="src">Diriwayatkan oleh Imam Bukhari no. 1969 dan Imam Muslim no. 1156.</div>
+    </div>
+
+    <div class="hnote">Nomor hadits mengikuti penomoran yang umum dipakai dan dapat berbeda antar cetakan. Teks Arab dan terjemahan sebaiknya diperiksa kembali sebelum disebarkan.</div>
+  </div>
+
+  <div class="panel view dl" id="unduh">
+    <h2>Unduh Laporan Keuangan (PDF)</h2>
+    <div class="box2">
+      <b>Laporan Keuangan Bulanan</b>
+      <p>Berisi ringkasan saldo, komposisi kas, rekap pekanan, rekap per akun, dan rincian seluruh transaksi pada bulan yang dipilih, lengkap dengan kolom tanda tangan.</p>
+      <div class="filters"><label>Bulan <select id="dlBulan"></select></label>
+      <button type="button" id="dlBtnBulan">Unduh PDF Bulanan</button></div>
+    </div>
+    <div class="box2">
+      <b id="dlTahunJudul">Laporan Keuangan Tahunan</b>
+      <p id="dlTahunKet"></p>
+      <button type="button" id="dlBtnTahun">Unduh PDF Tahunan</button>
+    </div>
+    <div class="box2" id="dlArsip" style="display:none">
+      <b>Laporan Tahun Sebelumnya (Arsip)</b>
+      <p>Buka laporan tahun yang sudah tutup buku. Di halaman arsip, PDF bulanan dan akhir tahunnya tetap bisa diunduh.</p>
+      <div id="dlArsipList" class="filters"></div>
+    </div>
+    <div class="hnote" id="dlMsg"></div>
+  </div>
+
+  <div class="grid view" id="grafik">
+    <div class="panel"><h2>Tren Saldo Akhir per Bulan</h2><canvas id="chLine" height="230"></canvas></div>
+    <div class="panel"><h2>Pemasukan vs Pengeluaran per Bulan</h2><canvas id="chBar" height="230"></canvas></div>
+  </div>
+
+  <div class="panel view" id="rincian">
+    <h2>Rincian Pemasukan &amp; Pengeluaran per Akun</h2>
+    <div class="filters">
+      <label>Bulan <select id="rcM"></select></label>
+      <label>Pekan <select id="rcP"></select></label>
+      <label>Jenis <select id="rcJ"><option value="out" selected>Pengeluaran</option><option value="in">Pemasukan</option><option value="all">Semua</option></select></label>
+    </div>
+    <div class="scroll"><table id="rcAkun"></table></div>
+    <div class="sub-h" id="rcTrxHead"></div>
+    <div class="scroll"><table id="rcTrx"></table></div>
+  </div>
+
+  <div class="panel view" id="bulanan">
+    <h2>Ringkasan Bulanan <span class="thn"></span></h2>
+    <div class="scroll"><table id="tbl"></table></div>
+  </div>
+</div>
+</div>
+<footer>Sumber: Workbook Saldo Kas <span class="thn"></span> (sheet Data Dashboard Kas). Kas Ramadan tidak termasuk.</footer>
+
+<script>
+// ▼▼ GANTI BARIS DI BAWAH INI dengan isi sel A84 sheet "Data Dashboard Kas" ▼▼
+// DATA-START
+const DATA = {"update":"Desember 2026","bulan":[{"m":"Januari 2026","sa":14654220,"in":11393000,"out":12729500,"ak":13317720,"ko":9626220,"ks":2674500,"kd":1017000},{"m":"Februari 2026","sa":13317720,"in":14203171,"out":9929734,"ak":17591156,"ko":13081656,"ks":3292500,"kd":1217000},{"m":"Maret 2026","sa":17591156,"in":12962990,"out":10514780,"ak":20039366,"ko":16270648,"ks":2328718,"kd":1440000},{"m":"April 2026","sa":20039366,"in":10044466,"out":14169793,"ak":15914039,"ko":11958321,"ks":2515718,"kd":1440000},{"m":"Mei 2026","sa":15914039,"in":10827258,"out":15421952,"ak":11319346,"ko":7363628,"ks":2515718,"kd":1440000},{"m":"Juni 2026","sa":11319346,"in":14956878,"out":9278736,"ak":16997488,"ko":12795770,"ks":2720718,"kd":1481000},{"m":"Juli 2026","sa":16997488,"in":14400000,"out":17967000,"ak":13430488,"ko":12933770,"ks":75000,"kd":421718},{"m":"Agustus 2026","sa":13430488,"in":13764294,"out":15670959,"ak":11523823,"ko":11027105,"ks":75000,"kd":421718},{"m":"September 2026","sa":11523823,"in":17425873,"out":17430725,"ak":11518971,"ko":10626253,"ks":364000,"kd":528718},{"m":"Oktober 2026","sa":11518971,"in":18872000,"out":17527500,"ak":12863471,"ko":11761753,"ks":573000,"kd":528718},{"m":"November 2026","sa":12863471,"in":14416766,"out":16025679,"ak":11254558,"ko":9999840,"ks":726000,"kd":528718},{"m":"Desember 2026","sa":11254558,"in":15962312,"out":13899923,"ak":13316947,"ko":11814229,"ks":942000,"kd":560718}],"pekan":[{"m":"Januari 2026","p":"Jumat 1","sa":14654220,"in":8560000,"out":3586500,"ak":19627720,"la":"Saldo per 1 Januari 2026","lb":"Saldo per 9 Januari 2026"},{"m":"Januari 2026","p":"Jumat 2","sa":19627720,"in":1810000,"out":700000,"ak":20737720,"la":"Saldo per 9 Januari 2026","lb":"Saldo per 16 Januari 2026"},{"m":"Januari 2026","p":"Jumat 3","sa":20737720,"in":0,"out":6556500,"ak":14181220,"la":"Saldo per 16 Januari 2026","lb":"Saldo per 23 Januari 2026"},{"m":"Januari 2026","p":"Jumat 4","sa":14181220,"in":1023000,"out":1886500,"ak":13317720,"la":"Saldo per 23 Januari 2026","lb":"Saldo per 30 Januari 2026"},{"m":"Januari 2026","p":"Jumat 5","sa":13317720,"in":0,"out":0,"ak":13317720,"la":"Saldo per 30 Januari 2026","lb":"Saldo per 31 Januari 2026"},{"m":"Februari 2026","p":"Jumat 1","sa":13317720,"in":6471171,"out":4670234,"ak":15118656,"la":"Saldo per 1 Februari 2026","lb":"Saldo per 6 Februari 2026"},{"m":"Februari 2026","p":"Jumat 2","sa":15118656,"in":5205000,"out":1130000,"ak":19193656,"la":"Saldo per 6 Februari 2026","lb":"Saldo per 13 Februari 2026"},{"m":"Februari 2026","p":"Jumat 3","sa":19193656,"in":1672000,"out":3610000,"ak":17255656,"la":"Saldo per 13 Februari 2026","lb":"Saldo per 20 Februari 2026"},{"m":"Februari 2026","p":"Jumat 4","sa":17255656,"in":855000,"out":519500,"ak":17591156,"la":"Saldo per 20 Februari 2026","lb":"Saldo per 27 Februari 2026"},{"m":"Februari 2026","p":"Jumat 5","sa":17591156,"in":0,"out":0,"ak":17591156,"la":"Saldo per 27 Februari 2026","lb":"Saldo per 28 Februari 2026"},{"m":"Maret 2026","p":"Jumat 1","sa":17591156,"in":5528085,"out":3292617,"ak":19826624,"la":"Saldo per 1 Maret 2026","lb":"Saldo per 6 Maret 2026"},{"m":"Maret 2026","p":"Jumat 2","sa":19826624,"in":4995000,"out":2202000,"ak":22619624,"la":"Saldo per 6 Maret 2026","lb":"Saldo per 13 Maret 2026"},{"m":"Maret 2026","p":"Jumat 3","sa":22619624,"in":1748000,"out":1346782,"ak":23020842,"la":"Saldo per 13 Maret 2026","lb":"Saldo per 20 Maret 2026"},{"m":"Maret 2026","p":"Jumat 4","sa":23020842,"in":0,"out":666500,"ak":22354342,"la":"Saldo per 20 Maret 2026","lb":"Saldo per 27 Maret 2026"},{"m":"Maret 2026","p":"Jumat 5","sa":22354342,"in":691905,"out":3006881,"ak":20039366,"la":"Saldo per 27 Maret 2026","lb":"Saldo per 31 Maret 2026"},{"m":"April 2026","p":"Jumat 1","sa":20039366,"in":0,"out":537000,"ak":19502366,"la":"Saldo per 1 April 2026","lb":"Saldo per 3 April 2026"},{"m":"April 2026","p":"Jumat 2","sa":19502366,"in":7945000,"out":4163000,"ak":23284366,"la":"Saldo per 3 April 2026","lb":"Saldo per 10 April 2026"},{"m":"April 2026","p":"Jumat 3","sa":23284366,"in":870000,"out":2000000,"ak":22154366,"la":"Saldo per 10 April 2026","lb":"Saldo per 17 April 2026"},{"m":"April 2026","p":"Jumat 4","sa":22154366,"in":390000,"out":2106500,"ak":20437866,"la":"Saldo per 17 April 2026","lb":"Saldo per 24 April 2026"},{"m":"April 2026","p":"Jumat 5","sa":20437866,"in":839466,"out":5363293,"ak":15914039,"la":"Saldo per 24 April 2026","lb":"Saldo per 30 April 2026"},{"m":"Mei 2026","p":"Jumat 1","sa":15914039,"in":4150000,"out":2426000,"ak":17638039,"la":"Saldo per 1 Mei 2026","lb":"Saldo per 8 Mei 2026"},{"m":"Mei 2026","p":"Jumat 2","sa":17638039,"in":6201000,"out":2863000,"ak":20976039,"la":"Saldo per 8 Mei 2026","lb":"Saldo per 15 Mei 2026"},{"m":"Mei 2026","p":"Jumat 3","sa":20976039,"in":0,"out":1300000,"ak":19676039,"la":"Saldo per 15 Mei 2026","lb":"Saldo per 22 Mei 2026"},{"m":"Mei 2026","p":"Jumat 4","sa":19676039,"in":474000,"out":8332500,"ak":11817539,"la":"Saldo per 22 Mei 2026","lb":"Saldo per 29 Mei 2026"},{"m":"Mei 2026","p":"Jumat 5","sa":11817539,"in":2258,"out":500452,"ak":11319346,"la":"Saldo per 29 Mei 2026","lb":"Saldo per 31 Mei 2026"},{"m":"Juni 2026","p":"Jumat 1","sa":11319346,"in":1078000,"out":720000,"ak":11677346,"la":"Saldo per 1 Juni 2026","lb":"Saldo per 5 Juni 2026"},{"m":"Juni 2026","p":"Jumat 2","sa":11677346,"in":10235000,"out":3516500,"ak":18395846,"la":"Saldo per 5 Juni 2026","lb":"Saldo per 12 Juni 2026"},{"m":"Juni 2026","p":"Jumat 3","sa":18395846,"in":1109600,"out":1000000,"ak":18505446,"la":"Saldo per 12 Juni 2026","lb":"Saldo per 19 Juni 2026"},{"m":"Juni 2026","p":"Jumat 4","sa":18505446,"in":1794099,"out":2206500,"ak":18093045,"la":"Saldo per 19 Juni 2026","lb":"Saldo per 26 Juni 2026"},{"m":"Juni 2026","p":"Jumat 5","sa":18093045,"in":740179,"out":1835736,"ak":16997488,"la":"Saldo per 26 Juni 2026","lb":"Saldo per 30 Juni 2026"},{"m":"Juli 2026","p":"Jumat 1","sa":16997488,"in":40000,"out":1030000,"ak":16007488,"la":"Saldo per 1 Juli 2026","lb":"Saldo per 3 Juli 2026"},{"m":"Juli 2026","p":"Jumat 2","sa":16007488,"in":10721000,"out":3573000,"ak":23155488,"la":"Saldo per 3 Juli 2026","lb":"Saldo per 10 Juli 2026"},{"m":"Juli 2026","p":"Jumat 3","sa":23155488,"in":1042000,"out":9551000,"ak":14646488,"la":"Saldo per 10 Juli 2026","lb":"Saldo per 17 Juli 2026"},{"m":"Juli 2026","p":"Jumat 4","sa":14646488,"in":1069000,"out":1906500,"ak":13808988,"la":"Saldo per 17 Juli 2026","lb":"Saldo per 24 Juli 2026"},{"m":"Juli 2026","p":"Jumat 5","sa":13808988,"in":1528000,"out":1906500,"ak":13430488,"la":"Saldo per 24 Juli 2026","lb":"Saldo per 31 Juli 2026"},{"m":"Agustus 2026","p":"Jumat 1","sa":13430488,"in":5371169,"out":2276734,"ak":16524923,"la":"Saldo per 1 Agustus 2026","lb":"Saldo per 7 Agustus 2026"},{"m":"Agustus 2026","p":"Jumat 2","sa":16524923,"in":6015000,"out":2000000,"ak":20539923,"la":"Saldo per 7 Agustus 2026","lb":"Saldo per 14 Agustus 2026"},{"m":"Agustus 2026","p":"Jumat 3","sa":20539923,"in":236000,"out":5829500,"ak":14946423,"la":"Saldo per 14 Agustus 2026","lb":"Saldo per 21 Agustus 2026"},{"m":"Agustus 2026","p":"Jumat 4","sa":14946423,"in":2038000,"out":3683000,"ak":13301423,"la":"Saldo per 21 Agustus 2026","lb":"Saldo per 28 Agustus 2026"},{"m":"Agustus 2026","p":"Jumat 5","sa":13301423,"in":104125,"out":1881725,"ak":11523823,"la":"Saldo per 28 Agustus 2026","lb":"Saldo per 31 Agustus 2026"},{"m":"September 2026","p":"Jumat 1","sa":11523823,"in":4141000,"out":1020000,"ak":14644823,"la":"Saldo per 1 September 2026","lb":"Saldo per 4 September 2026"},{"m":"September 2026","p":"Jumat 2","sa":14644823,"in":7318748,"out":3556500,"ak":18407071,"la":"Saldo per 4 September 2026","lb":"Saldo per 11 September 2026"},{"m":"September 2026","p":"Jumat 3","sa":18407071,"in":2314000,"out":4088000,"ak":16633071,"la":"Saldo per 11 September 2026","lb":"Saldo per 18 September 2026"},{"m":"September 2026","p":"Jumat 4","sa":16633071,"in":1762000,"out":4481500,"ak":13913571,"la":"Saldo per 18 September 2026","lb":"Saldo per 25 September 2026"},{"m":"September 2026","p":"Jumat 5","sa":13913571,"in":1890125,"out":4284725,"ak":11518971,"la":"Saldo per 25 September 2026","lb":"Saldo per 30 September 2026"},{"m":"Oktober 2026","p":"Jumat 1","sa":11518971,"in":6924000,"out":5889500,"ak":12553471,"la":"Saldo per 2 Oktober 2026","lb":"Saldo per 9 Oktober 2026"},{"m":"Oktober 2026","p":"Jumat 2","sa":12553471,"in":5431000,"out":4166500,"ak":13817971,"la":"Saldo per 9 Oktober 2026","lb":"Saldo per 16 Oktober 2026"},{"m":"Oktober 2026","p":"Jumat 3","sa":13817971,"in":5095000,"out":5108500,"ak":13804471,"la":"Saldo per 16 Oktober 2026","lb":"Saldo per 23 Oktober 2026"},{"m":"Oktober 2026","p":"Jumat 4","sa":13804471,"in":1422000,"out":2363000,"ak":12863471,"la":"Saldo per 23 Oktober 2026","lb":"Saldo per 30 Oktober 2026"},{"m":"Oktober 2026","p":"Jumat 5","sa":12863471,"in":0,"out":0,"ak":12863471,"la":"Saldo per 30 Oktober 2026","lb":"Saldo per 31 Oktober 2026"},{"m":"November 2026","p":"Jumat 1","sa":12863471,"in":1602895,"out":2443179,"ak":12023187,"la":"Saldo per 30 Oktober 2026","lb":"Saldo per 6 November 2026"},{"m":"November 2026","p":"Jumat 2","sa":12023187,"in":10449871,"out":3756500,"ak":18716558,"la":"Saldo per 6 November 2026","lb":"Saldo per 13 November 2026"},{"m":"November 2026","p":"Jumat 3","sa":18716558,"in":1013000,"out":3756500,"ak":15973058,"la":"Saldo per 13 November 2026","lb":"Saldo per 20 November 2026"},{"m":"November 2026","p":"Jumat 4","sa":15973058,"in":1351000,"out":6069500,"ak":11254558,"la":"Saldo per 20 November 2026","lb":"Saldo per 27 November 2026"},{"m":"November 2026","p":"Jumat 5","sa":11254558,"in":0,"out":0,"ak":11254558,"la":"Saldo per 27 November 2026","lb":"Saldo per 30 November 2026"},{"m":"Desember 2026","p":"Jumat 1","sa":11254558,"in":5772576,"out":3034215,"ak":13992919,"la":"Saldo per 1 Desember 2026","lb":"Saldo per 4 Desember 2026"},{"m":"Desember 2026","p":"Jumat 2","sa":13992919,"in":7136699,"out":3923000,"ak":17206618,"la":"Saldo per 4 Desember 2026","lb":"Saldo per 11 Desember 2026"},{"m":"Desember 2026","p":"Jumat 3","sa":17206618,"in":1396000,"out":2254500,"ak":16348118,"la":"Saldo per 11 Desember 2026","lb":"Saldo per 18 Desember 2026"},{"m":"Desember 2026","p":"Jumat 4","sa":16348118,"in":1636000,"out":3788000,"ak":14196118,"la":"Saldo per 18 Desember 2026","lb":"Saldo per 25 Desember 2026"},{"m":"Desember 2026","p":"Jumat 5","sa":14196118,"in":21036,"out":900207,"ak":13316947,"la":"Saldo per 25 Desember 2026","lb":"Saldo per 31 Desember 2026"}]};
+const TRX = [];
+TRX.push([1,"Jumat 1",2,"Operasional","Kafalah khatib jumat 2 Januari 2026","Kafalah Khatib Jumat",0,500000],[1,"Jumat 1",2,"Operasional","By. Adm. BSINet DEC 25","Biaya & Pajak Bank",0,10000],[1,"Jumat 1",2,"Operasional","Infaq beberapa Jamaah via BSI","Infaq Jamaah",405000,0],[1,"Jumat 1",3,"Operasional","Biaya Administrasi Rek BSI","Biaya & Pajak Bank",0,10000],[1,"Jumat 1",7,"Operasional","Kafalah Ustadz Kajian Rabu","Kafalah Kajian Rabu",0,500000],[1,"Jumat 1",7,"Operasional","Kudapan Kajian rabu","Takjil & Kudapan",0,200000],[1,"Jumat 1",7,"Operasional","Beli Kopi Teh Tisu dan lainnya","Perlengkapan & Konsumsi",0,200000],[1,"Jumat 1",7,"Operasional","Kotak Amal Tromol Jumat 2 Jan","Kotak Amal Tromol Jumat",380000,0],[1,"Jumat 1",7,"Operasional","Infaq dari Pegawai KPP Madya Balam Januari 2026","Infaq Pegawai",4050000,0],[1,"Jumat 1",8,"Operasional","Infaq dari Pegawai Kanwil BeLa Januari 2026","Infaq Pegawai",3605000,0],[1,"Jumat 1",9,"Operasional","Kafalah Khatib Jumat 9 Januari 2026","Kafalah Khatib Jumat",0,500000],[1,"Jumat 1",9,"Operasional","Gaji Marbot bulan Januari (2 orang)","Gaji/Upah Marbot",0,1500000],[1,"Jumat 1",9,"Operasional","Bayar Biznet Home-IB-UBP","Internet (Biznet)",0,166500],[1,"Jumat 2",9,"Operasional","Infaq beberapa Jamaah via BSI","Infaq Jamaah",590000,0],[1,"Jumat 2",12,"Operasional","Kotak Amal Tromol Jumat 9 Jan","Kotak Amal Tromol Jumat",1220000,0],[1,"Jumat 2",14,"Operasional","Kafalah Ustadz Kajian Rabu","Kafalah Kajian Rabu",0,500000],[1,"Jumat 2",14,"Operasional","Kudapan Kajian rabu","Takjil & Kudapan",0,200000],[1,"Jumat 3",19,"Operasional","Ganti Uang Takjil & Kudapan Sholat Jumat Jan, 5-13","Takjil & Kudapan",0,1600000],[1,"Jumat 3",21,"Operasional","Kafalah Ustadz Kajian Rabu","Kafalah Kajian Rabu",0,500000],[1,"Jumat 3",21,"Operasional","Kudapan Kajian rabu","Takjil & Kudapan",0,200000],[1,"Jumat 3",22,"Operasional","Biaya MABIT 29 Jan (Pre Ramadhan)","Kegiatan",0,3750000],[1,"Jumat 3",22,"Operasional","Pbk Transfer ke BRI","Biaya & Pajak Bank",0,6500],[1,"Jumat 3",23,"Operasional","Kafalah Khatib Jumat 23 Januari 2026","Kafalah Khatib Jumat",0,500000],[1,"Jumat 4",23,"Operasional","Infaq beberapa Jamaah via BSI","Infaq Jamaah",220000,0],[1,"Jumat 4",26,"Operasional","Kotak Amal Tromol Jumat 23 Jan","Kotak Amal Tromol Jumat",800000,0],[1,"Jumat 4",26,"Operasional","Beli Kopi Teh Tisu dan Parfum karpet","Perlengkapan & Konsumsi",0,480000],[1,"Jumat 4",26,"Operasional","uang kembalian belanja","Pemasukan Lain-lain",3000,0],[1,"Jumat 4",28,"Operasional","Kafalah Ustadz Kajian Rabu","Kafalah Kajian Rabu",0,500000],[1,"Jumat 4",28,"Operasional","Kudapan Kajian rabu","Takjil & Kudapan",0,200000],[1,"Jumat 4",30,"Operasional","Dana Kekurangan Mabit","Kegiatan",0,200000],[1,"Jumat 4",30,"Operasional","Pbk Transfer ke BRI","Biaya & Pajak Bank",0,6500],[1,"Jumat 4",30,"Operasional","Kafalah Khatib Jumat 30 Januari 2026","Kafalah Khatib Jumat",0,500000],[1,"Jumat 1",7,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",70000,0],[1,"Jumat 1",7,"Dunia Islam","Kotak Amal Kaca Keg Dunia Islam","Kotak Amal Kaca",50000,0]);
+TRX.push([2,"Jumat 1",2,"Operasional","Infaq beberapa Jamaah via BSI","Infaq Jamaah",335000,0],[2,"Jumat 1",2,"Operasional","Bagi Hasil atau Bonus BSI jan","Bagi Hasil Bank",1171,0],[2,"Jumat 1",2,"Operasional","Pajak Rek BSI","Biaya & Pajak Bank",0,234],[2,"Jumat 1",2,"Operasional","By. Adm. BSINet JAN 26","Biaya & Pajak Bank",0,10000],[2,"Jumat 1",2,"Operasional","Kotak Amal Tromol Jumat 30 Jan","Kotak Amal Tromol Jumat",740000,0],[2,"Jumat 1",2,"Operasional","Kotak Amal Kaca Opersional Masjid","Kotak Amal Kaca",212000,0],[2,"Jumat 1",3,"Operasional","Biaya Administrasi Rek BSI","Biaya & Pajak Bank",0,10000],[2,"Jumat 1",3,"Operasional","Infa2 jamaah via Rek BSI","Infaq Jamaah",50000,0],[2,"Jumat 1",4,"Operasional","Kafalah Ustadz Kajian Rabu","Kafalah Kajian Rabu",0,500000],[2,"Jumat 1",4,"Operasional","Kudapan Kajian rabu","Takjil & Kudapan",0,200000],[2,"Jumat 1",5,"Operasional","Infaq dari Pegawai Kanwil BeLa Februari 2026","Infaq Pegawai",4795000,0],[2,"Jumat 1",6,"Operasional","Kafalah Khatib Jumat 6 Februari 2026","Kafalah Khatib Jumat",0,500000],[2,"Jumat 1",6,"Operasional","Gaji Marbot bulan Februari (2 orang)","Gaji/Upah Marbot",0,1500000],[2,"Jumat 1",6,"Operasional","Ganti Uang Takjil & Kudapan Sholat Jumat Jan, 19-30","Takjil & Kudapan",0,1950000],[2,"Jumat 2",6,"Operasional","Infaq beberapa Jamaah via BSI","Infaq Jamaah",490000,0],[2,"Jumat 2",6,"Operasional","Infaq dari Pegawai KPP Madya Balam Februarii 2026","Infaq Pegawai",4050000,0],[2,"Jumat 2",9,"Operasional","Kotak Amal Tromol Jumat 6 Feb 2026","Kotak Amal Tromol Jumat",540000,0],[2,"Jumat 2",9,"Operasional","Beli Kopi Teh Tisu dan lainnya","Perlengkapan & Konsumsi",0,300000],[2,"Jumat 2",9,"Operasional","Beli Kran","Perbaikan & Pemeliharaan",0,50000],[2,"Jumat 2",9,"Operasional","Ganti Uang Pak Padang beli beras/nasi mabit","Kegiatan",0,30000],[2,"Jumat 2",11,"Operasional","Kudapan Tarhib 2026","Takjil & Kudapan",0,250000],[2,"Jumat 2",11,"Operasional","Infaq pegawai transfer","Infaq Pegawai",15000,0],[2,"Jumat 2",13,"Operasional","Kafalah Khatib Jumat 13 Februari 2026","Kafalah Khatib Jumat",0,500000],[2,"Jumat 3",13,"Operasional","Ganti Uang Takjil & Kudapan Sholat Jumat periode 1-13 Feb","Takjil & Kudapan",0,2690000],[2,"Jumat 3",13,"Operasional","Upah untuk Marbot bersih2 masjid pra ramadan","Gaji/Upah Marbot",0,200000],[2,"Jumat 3",13,"Operasional","Infaq","Infaq Jamaah",50000,0],[2,"Jumat 3",13,"Operasional","Infaq beberapa Jamaah via BSI","Infaq Jamaah",291000,0],[2,"Jumat 3",18,"Operasional","Kotak Amal Tromol Jumat 13 Feb 2026","Kotak Amal Tromol Jumat",520000,0],[2,"Jumat 3",18,"Operasional","Kotak Amal Kaca Opersional Masjid","Kotak Amal Kaca",82000,0],[2,"Jumat 3",18,"Operasional","Pebaiki kunci kotak amal","Perbaikan & Pemeliharaan",0,20000],[2,"Jumat 3",18,"Operasional","Kembalian belanja","Pemasukan Lain-lain",44000,0],[2,"Jumat 3",18,"Operasional","Kudapan Kajian rabu","Takjil & Kudapan",0,200000],[2,"Jumat 3",19,"Operasional","Infaq via rek BSI","Infaq Jamaah",500000,0],[2,"Jumat 3",20,"Operasional","Kafalah Khatib Jumat 20 Februari 2026","Kafalah Khatib Jumat",0,500000],[2,"Jumat 4",23,"Operasional","Kotak Amal Tromol Jumat 20 Feb 2026","Kotak Amal Tromol Jumat",670000,0],[2,"Jumat 4",24,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[2,"Jumat 4",26,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[2,"Jumat 4",27,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[2,"Jumat 4",27,"Operasional","Kafalah Khatib Jumat 27 Februari 2026","Kafalah Khatib Jumat",0,500000],[2,"Jumat 1",2,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",223000,0],[2,"Jumat 2",9,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",110000,0],[2,"Jumat 3",18,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",100000,0],[2,"Jumat 4",20,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",185000,0],[2,"Jumat 1",2,"Dunia Islam","Kotak Amal Kaca Keg Dunia Islam","Kotak Amal Kaca",115000,0],[2,"Jumat 3",18,"Dunia Islam","Kotak Amal Kaca Keg Dunia Islam","Kotak Amal Kaca",85000,0]);
+TRX.push([3,"Jumat 1",1,"Operasional","Bagi Hasil atau Bonus","Bagi Hasil Bank",3085,0],[3,"Jumat 1",1,"Operasional","Pajak","Biaya & Pajak Bank",0,617],[3,"Jumat 1",2,"Operasional","By. Adm. BSINet FEB 26","Biaya & Pajak Bank",0,10000],[3,"Jumat 1",2,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 1",2,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 1",2,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 1",2,"Operasional","Kotak Amal Tromol Jumat 27 Feb 2026","Kotak Amal Tromol Jumat",930000,0],[3,"Jumat 1",3,"Operasional","Biaya Admnistrasi","Biaya & Pajak Bank",0,10000],[3,"Jumat 1",3,"Operasional","beli botol 330ml 30dus masjid pajak - TRF Ke PRABU TIRTA JAYA LESTARI","Perlengkapan & Konsumsi",0,870000],[3,"Jumat 1",3,"Operasional","Beli Kopi Teh Tisu dan lainnya","Perlengkapan & Konsumsi",0,300000],[3,"Jumat 1",3,"Operasional","Beli Kran","Perbaikan & Pemeliharaan",0,50000],[3,"Jumat 1",3,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 1",4,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 1",4,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 1",5,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 1",5,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 1",5,"Operasional","Infaq dari Pegawai Kanwil BeLa Maret 2026","Infaq Pegawai",4595000,0],[3,"Jumat 1",6,"Operasional","Kafalah Khatib Jumat 6 maret 2026","Kafalah Khatib Jumat",0,500000],[3,"Jumat 1",6,"Operasional","Gaji Marbot bulan Maret (2 orang)","Gaji/Upah Marbot",0,1500000],[3,"Jumat 2",6,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 2",6,"Operasional","Infaq dari Pegawai KPP Madya Balam Maret 2026","Infaq Pegawai",4050000,0],[3,"Jumat 2",9,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 2",9,"Operasional","Kotak Amal Tromol Jumat 6 Mar 2026","Kotak Amal Tromol Jumat",600000,0],[3,"Jumat 2",9,"Operasional","Kotak Amal Kaca Opersional Masjid","Kotak Amal Kaca",45000,0],[3,"Jumat 2",9,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 2",9,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 2",11,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 2",11,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 2",12,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 2",13,"Operasional","THR untuk Marbot (2 orang)","Gaji/Upah Marbot",0,1500000],[3,"Jumat 2",13,"Operasional","Biaya sewa kendaraan untuk baksos","Santunan & Sosial",0,150000],[3,"Jumat 2",13,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 2",13,"Operasional","Kafalah Khatib Jumat 13 maret 2026","Kafalah Khatib Jumat",0,500000],[3,"Jumat 3",13,"Operasional","Kotak Amal Tromol Jumat 13 Mar 2026","Kotak Amal Tromol Jumat",1098000,0],[3,"Jumat 3",13,"Operasional","Kotak Amal Kaca Opersional Masjid","Kotak Amal Kaca",47000,0],[3,"Jumat 3",16,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 3",16,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 3",19,"Operasional","infaq jamaah BSI","Infaq Jamaah",350000,0],[3,"Jumat 4",24,"Operasional","Bayar Biznet Home-IB-UBP","Internet (Biznet)",0,166500],[3,"Jumat 4",27,"Operasional","Kafalah Khatib Jumat 27 maret 2026","Kafalah Khatib Jumat",0,500000],[3,"Jumat 5",30,"Operasional","Kotak Amal Tromol Jumat 27 Mar 2026","Kotak Amal Tromol Jumat",320000,0],[3,"Jumat 5",30,"Operasional","infaq dari jamaah via rek BSI","Infaq Jamaah",330000,0],[3,"Jumat 5",31,"Operasional","Bagi Hasil atau Bonus","Bagi Hasil Bank",1905,0],[3,"Jumat 5",31,"Operasional","Pajak Rek BSI","Biaya & Pajak Bank",0,381],[3,"Jumat 5",31,"Operasional","Halal bil halal Kanwil Bela dan KPP Madya Balam","Kegiatan",0,3000000],[3,"Jumat 5",31,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[3,"Jumat 2",9,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",220000,0],[3,"Jumat 3",13,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",110000,0],[3,"Jumat 3",13,"Santunan & Sosial","Subsidi untuk Baksos Ramadhan","Santunan & Sosial",0,1333782],[3,"Jumat 5",30,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",40000,0],[3,"Jumat 2",9,"Dunia Islam","Kotak Amal Kaca Keg Dunia Islam","Kotak Amal Kaca",80000,0],[3,"Jumat 3",13,"Dunia Islam","Kotak Amal Kaca Keg Dunia Islam","Kotak Amal Kaca",143000,0]);
+TRX.push([4,"Jumat 1",2,"Operasional","Beli Kopi Teh Tisu dan lainnya","Perlengkapan & Konsumsi",0,465000],[4,"Jumat 1",2,"Operasional","Laundy Mukena","Perlengkapan & Konsumsi",0,52000],[4,"Jumat 1",2,"Operasional","By. Adm. BSINet MAR 26","Biaya & Pajak Bank",0,10000],[4,"Jumat 1",3,"Operasional","Biaya Administrasi","Biaya & Pajak Bank",0,10000],[4,"Jumat 2",6,"Operasional","Infaq dari Pegawai Kanwil BeLa April 2026","Infaq Pegawai",3995000,0],[4,"Jumat 2",7,"Operasional","Ganti biaya Takjil dan Kudapan tgl 26 Maret - 1 April 2026","Takjil & Kudapan",0,1240000],[4,"Jumat 2",7,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[4,"Jumat 2",8,"Operasional","Infaq dari Pegawai KPP Madya Balam April 2026","Infaq Pegawai",3950000,0],[4,"Jumat 2",8,"Operasional","Kafalah Ustadz Kajian Rabu","Kafalah Kajian Rabu",0,500000],[4,"Jumat 2",8,"Operasional","Kudapan Kajian rabu","Takjil & Kudapan",0,250000],[4,"Jumat 2",10,"Operasional","Kafalah Khatib Jumat 10 April 2026","Kafalah Khatib Jumat",0,500000],[4,"Jumat 2",10,"Operasional","Bayar Biznet Home-IB-UBP April 2026","Internet (Biznet)",0,166500],[4,"Jumat 2",10,"Operasional","Gaji Marbot bulan April (2 orang)","Gaji/Upah Marbot",0,1500000],[4,"Jumat 3",10,"Operasional","infaq dari jamaah via rek BSI","Infaq Jamaah",370000,0],[4,"Jumat 3",13,"Operasional","Kotak Amal Tromol Jumat 10 April 2026","Kotak Amal Tromol Jumat",500000,0],[4,"Jumat 3",15,"Operasional","Kafalah Ustadz Kajian Rabu","Kafalah Kajian Rabu",0,500000],[4,"Jumat 3",15,"Operasional","Kudapan Kajian rabu","Takjil & Kudapan",0,250000],[4,"Jumat 3",15,"Operasional","Tagihan biaya takjil tgl 6 dan 9 April dan kudapan jumat 10 April","Takjil & Kudapan",0,750000],[4,"Jumat 3",17,"Operasional","Kafalah Khatib Jumat 17 April 2026","Kafalah Khatib Jumat",0,500000],[4,"Jumat 4",17,"Operasional","infaq dari jamaah via rek BSI","Infaq Jamaah",390000,0],[4,"Jumat 4",21,"Operasional","Beli Kopi Teh Tisu dan lainnya","Perlengkapan & Konsumsi",0,400000],[4,"Jumat 4",22,"Operasional","Kafalah Ustadz Kajian Rabu","Kafalah Kajian Rabu",0,500000],[4,"Jumat 4",22,"Operasional","Tagihan biaya takjil dan kudapan tgl 13-17 April","Takjil & Kudapan",0,700000],[4,"Jumat 4",22,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[4,"Jumat 4",24,"Operasional","Kafalah Khatib Jumat 24 April 2026","Kafalah Khatib Jumat",0,500000],[4,"Jumat 5",24,"Operasional","infaq dari jamaah via rek BSI","Infaq Jamaah",190000,0],[4,"Jumat 5",27,"Operasional","Tagihan biaya takjil dan kudapan tgl 20-24 april","Takjil & Kudapan",0,1000000],[4,"Jumat 5",27,"Operasional","Kotak Amal Tromol Jumat 24 April 2026 dan Kotak Kaca Opr Masjid","Kotak Amal Tromol Jumat",461000,0],[4,"Jumat 5",27,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[4,"Jumat 5",27,"Operasional","Biaya Bukber Kambing Guling","Kegiatan",0,3850000],[4,"Jumat 5",27,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[4,"Jumat 5",29,"Operasional","Kafalah Ustadz Kajian Rabu","Kafalah Kajian Rabu",0,500000],[4,"Jumat 5",29,"Operasional","infaq dari jamaah via rek BSI","Infaq Jamaah",2,0],[4,"Jumat 5",30,"Operasional","Bagi Hasil atau Bonus BSI","Bagi Hasil Bank",1464,0],[4,"Jumat 5",30,"Operasional","Pajak BSI","Biaya & Pajak Bank",0,293],[4,"Jumat 5",27,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",187000,0]);
+TRX.push([5,"Jumat 1",2,"Operasional","By. Adm. BSINet APR 26","Biaya & Pajak Bank",0,10000],[5,"Jumat 1",3,"Operasional","Biaya Administrasi Rek BSI","Biaya & Pajak Bank",0,10000],[5,"Jumat 1",4,"Operasional","Biaya Kudapan & Takjil 27 29 apr","Takjil & Kudapan",0,450000],[5,"Jumat 1",4,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[5,"Jumat 1",4,"Operasional","Ganti uang pak Jo pak padang (acara bukber)","Kegiatan",0,200000],[5,"Jumat 1",4,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[5,"Jumat 1",4,"Operasional","Biaya Biznet Home-IB-UBP Mei 2026","Internet (Biznet)",0,166500],[5,"Jumat 1",4,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[5,"Jumat 1",4,"Operasional","beli botol 330ml 30dus masjid pajak - TRF Ke PRABU TIRTA JAYA LESTARI","Perlengkapan & Konsumsi",0,870000],[5,"Jumat 1",6,"Operasional","Infaq dari Pegawai KPP Madya Balam Mei 2026","Infaq Pegawai",4150000,0],[5,"Jumat 1",6,"Operasional","Beli Beras 1 karung (kekurangan sembako ke ppnpn) dan kabel vacum","Perlengkapan & Konsumsi",0,200000],[5,"Jumat 1",7,"Operasional","Kafalah Khatib Jumat 8 Mei 2026","Kafalah Khatib Jumat",0,500000],[5,"Jumat 2",8,"Operasional","Infaq dari Pegawai Kanwil Bela Mei 2026","Infaq Pegawai",5695000,0],[5,"Jumat 2",8,"Operasional","infaq dari jamaah via rek BSI","Infaq Jamaah",160000,0],[5,"Jumat 2",11,"Operasional","infaq dari jamaah via rek BSI","Infaq Jamaah",10000,0],[5,"Jumat 2",11,"Operasional","Biaya Takjil kudapan tgl 4-11 Mei 26","Takjil & Kudapan",0,1200000],[5,"Jumat 2",11,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[5,"Jumat 2",12,"Operasional","infaq dari jamaah via rek BSI","Infaq Jamaah",10000,0],[5,"Jumat 2",12,"Operasional","Gaji Marbot bulan April (2 orang)","Gaji/Upah Marbot",0,1500000],[5,"Jumat 2",12,"Operasional","Perbaikan mic masjid","Perbaikan & Pemeliharaan",0,150000],[5,"Jumat 2",12,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[5,"Jumat 2",12,"Operasional","Kotak Amal Tromol Jumat 8 Mei 2026","Kotak Amal Tromol Jumat",325000,0],[5,"Jumat 2",13,"Operasional","Infaq","Infaq Jamaah",1000,0],[5,"Jumat 3",20,"Operasional","Kafalah Ustadz Kajian Rabu","Kafalah Kajian Rabu",0,500000],[5,"Jumat 3",20,"Operasional","Beli Kopi Teh Tisu dan lainnya","Perlengkapan & Konsumsi",0,300000],[5,"Jumat 3",21,"Operasional","Kafalah Khatib Jumat 22 Mei 2026","Kafalah Khatib Jumat",0,500000],[5,"Jumat 4",22,"Operasional","infaq dari jamaah via rek BSI","Infaq Jamaah",474000,0],[5,"Jumat 4",24,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[5,"Jumat 4",24,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[5,"Jumat 4",25,"Operasional","Biaya Takjil dan Kudapan 18 - 22 Mei","Takjil & Kudapan",0,1100000],[5,"Jumat 4",25,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[5,"Jumat 4",25,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[5,"Jumat 4",26,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[5,"Jumat 4",26,"Operasional","Biaya Qurban 1447H","Kegiatan",0,7000000],[5,"Jumat 4",26,"Operasional","Biaya Takjil 25 Mei","Takjil & Kudapan",0,200000],[5,"Jumat 5",29,"Operasional","Kafalah Khatib Jumat 29 Mei 2026","Kafalah Khatib Jumat",0,500000],[5,"Jumat 5",31,"Operasional","Bagi Hasil atau Bonus BSI","Bagi Hasil Bank",2258,0],[5,"Jumat 5",31,"Operasional","Pajak","Biaya & Pajak Bank",0,452]);
+TRX.push([6,"Jumat 1",2,"Operasional","By. Adm. BSINet MAY 26","Biaya & Pajak Bank",0,10000],[6,"Jumat 1",2,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",21000,0],[6,"Jumat 1",3,"Operasional","Biaya Administrasi","Biaya & Pajak Bank",0,10000],[6,"Jumat 1",3,"Operasional","Beli gelas kopi dan Tisu","Perlengkapan & Konsumsi",0,200000],[6,"Jumat 1",4,"Operasional","Infaq Kotak Tromol","Kotak Amal Tromol Jumat",952000,0],[6,"Jumat 1",4,"Operasional","Kafalah Khatib Jumat 5 Juni 2026","Kafalah Khatib Jumat",0,500000],[6,"Jumat 2",5,"Operasional","Kafalah Kajian Rutin Rabu 3 Juni","Kafalah Kajian Rabu",0,500000],[6,"Jumat 2",5,"Operasional","Infaq dari Pegawai KPP Madya Balam Juni 2026","Infaq Pegawai",3900000,0],[6,"Jumat 2",5,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",100000,0],[6,"Jumat 2",6,"Operasional","Infaq dari Pegawai Kanwil Bela Juni 2026","Infaq Pegawai",5690000,0],[6,"Jumat 2",8,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",5000,0],[6,"Jumat 2",8,"Operasional","Biaya Biznet Home-IB-UBP Juni 2026","Internet (Biznet)",0,166500],[6,"Jumat 2",9,"Operasional","Beli Karbol dan Pengharum Karpet","Perlengkapan & Konsumsi",0,350000],[6,"Jumat 2",9,"Operasional","Kafalah Kajian Rutin Rabu 10 Juni","Kafalah Kajian Rabu",0,500000],[6,"Jumat 2",9,"Operasional","Gaji Marbot bulan April (2 orang)","Gaji/Upah Marbot",0,1500000],[6,"Jumat 2",10,"Operasional","Infaq Kotak Tromol","Kotak Amal Tromol Jumat",540000,0],[6,"Jumat 2",12,"Operasional","Kafalah Khatib Jumat 12 Juni 2026","Kafalah Khatib Jumat",0,500000],[6,"Jumat 3",17,"Operasional","Infaq Kotak Tromol Sholat Jumat","Kotak Amal Tromol Jumat",635000,0],[6,"Jumat 3",17,"Operasional","Infaq Jamaah via BSI 12-17 Juni","Infaq Jamaah",314600,0],[6,"Jumat 3",17,"Operasional","Kafalah Kajian Rutin Rabu 17 Juni","Kafalah Kajian Rabu",0,500000],[6,"Jumat 3",17,"Operasional","Pengembalian sisa uang qurban","Pemasukan Lain-lain",160000,0],[6,"Jumat 3",18,"Operasional","Kafalah Khatib Jumat 19 Juni 2026","Kafalah Khatib Jumat",0,500000],[6,"Jumat 4",24,"Operasional","Kotak Amal Tromol Jumat 18 JUn 2026 dan Kotak Kaca Opr Masjid","Kotak Amal Tromol Jumat",810000,0],[6,"Jumat 4",24,"Operasional","Kafalah Kajian Rutin Rabu 24 Juni","Kafalah Kajian Rabu",0,500000],[6,"Jumat 4",24,"Operasional","Beli Kopi Teh Tisu dan lainnya","Perlengkapan & Konsumsi",0,300000],[6,"Jumat 4",24,"Operasional","Biaya Takjil kudapan tgl 15 sd 19 Jun 26","Takjil & Kudapan",0,900000],[6,"Jumat 4",24,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[6,"Jumat 4",24,"Operasional","Infaq Jamaah via BSI 18-24 Juni","Infaq Jamaah",677099,0],[6,"Jumat 4",25,"Operasional","Kafalah Khatib Jumat 26 Juni 2026","Kafalah Khatib Jumat",0,500000],[6,"Jumat 4",25,"Operasional","Adjusment belanja","Pemasukan Lain-lain",166000,0],[6,"Jumat 5",26,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",339000,0],[6,"Jumat 5",29,"Operasional","Kotak Amal Tromol Jumat 26 Juni 2026","Kotak Amal Tromol Jumat",380000,0],[6,"Jumat 5",30,"Operasional","Biaya Takjil kudapan tgl 22 sd 26 Jun 26","Takjil & Kudapan",0,900000],[6,"Jumat 5",30,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[6,"Jumat 5",30,"Operasional","Bagi Hasil atau Bonus","Bagi Hasil Bank",1179,0],[6,"Jumat 5",30,"Operasional","Pajak","Biaya & Pajak Bank",0,236],[6,"Jumat 5",30,"Operasional","Beli Air MIneral Mini Tripanca 30 dus","Perlengkapan & Konsumsi",0,922500],[6,"Jumat 5",30,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[6,"Jumat 5",30,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",20000,0],[6,"Jumat 1",4,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",105000,0],[6,"Jumat 4",24,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",100000,0],[6,"Jumat 4",24,"Dunia Islam","Kotak Amal Kaca Keg Dunia Islam","Kotak Amal Kaca",41000,0]);
+TRX.push([7,"Jumat 1",1,"Operasional","Kafalah Kajian Rutin Rabu 1 Juli","Kafalah Kajian Rabu",0,500000],[7,"Jumat 1",1,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",20000,0],[7,"Jumat 1",2,"Operasional","By. Adm. BSINet JUN 26","Biaya & Pajak Bank",0,10000],[7,"Jumat 1",2,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",20000,0],[7,"Jumat 1",3,"Operasional","Biaya Administrasi","Biaya & Pajak Bank",0,20000],[7,"Jumat 1",3,"Operasional","Kafalah Khatib Jumat 3 Juli 2026","Kafalah Khatib Jumat",0,500000],[7,"Jumat 2",3,"Operasional","Biaya Administrasi","Pemasukan Lain-lain",10000,0],[7,"Jumat 2",3,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",306000,0],[7,"Jumat 2",6,"Operasional","Kotak Amal Tromol Jumat 3 Juli 2026","Kotak Amal Tromol Jumat",550000,0],[7,"Jumat 2",6,"Operasional","Infaq dari Pegawai Kanwil Bela JuLi 2026","Infaq Pegawai",5740000,0],[7,"Jumat 2",7,"Operasional","Biaya Takjil kudapan tgl 28 Jun sd 3 Jul 26","Takjil & Kudapan",0,900000],[7,"Jumat 2",7,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[7,"Jumat 2",8,"Operasional","Infaq dari Pegawai KPP Madya Balam JuLi 2026","Infaq Pegawai",4095000,0],[7,"Jumat 2",8,"Operasional","Kafalah Kajian Rutin Rabu 8 Juli","Kafalah Kajian Rabu",0,500000],[7,"Jumat 2",8,"Operasional","Gaji Marbot bulan Juli (2 orang)","Gaji/Upah Marbot",0,1500000],[7,"Jumat 2",9,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",20000,0],[7,"Jumat 2",10,"Operasional","Biznet Home-IB-UBP Juli 2026","Internet (Biznet)",0,166500],[7,"Jumat 2",10,"Operasional","Kafalah Khatib Jumat 10 Juli 2026","Kafalah Khatib Jumat",0,500000],[7,"Jumat 3",10,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",477000,0],[7,"Jumat 3",13,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[7,"Jumat 3",13,"Operasional","Perbaikan kran toilet","Perbaikan & Pemeliharaan",0,565000],[7,"Jumat 3",13,"Operasional","Biaya Takjil kudapan tgl 6 sd 10 Jul 26","Takjil & Kudapan",0,900000],[7,"Jumat 3",13,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[7,"Jumat 3",13,"Operasional","Nasi Kotak acara Khatmul qur'an hari pajak 2026","Biaya & Pajak Bank",0,2850000],[7,"Jumat 3",13,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[7,"Jumat 3",14,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[7,"Jumat 3",15,"Operasional","Kafalah Kajian Rutin Rabu 15 Juli","Kafalah Kajian Rabu",0,500000],[7,"Jumat 3",16,"Operasional","Infaq Jamaah via BSI (14-16 juli)","Infaq Jamaah",60000,0],[7,"Jumat 3",16,"Operasional","Belanja Kopi gula teh batre dll","Perlengkapan & Konsumsi",0,350000],[7,"Jumat 3",17,"Operasional","Kotak Amal Tromol Jumat 10 Juli 2026","Kotak Amal Tromol Jumat",505000,0],[7,"Jumat 3",17,"Operasional","Kafalah Khatib Jumat 17 Juli 2026","Kafalah Khatib Jumat",0,500000],[7,"Jumat 4",17,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",485000,0],[7,"Jumat 4",20,"Operasional","Biaya Takjil kudapan tgl 13 sd 17 Jul 26","Takjil & Kudapan",0,900000],[7,"Jumat 4",20,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[7,"Jumat 4",20,"Operasional","Kotak Amal Tromol 17 Juli 2026 dan kotak opr masjid Jumat","Kotak Amal Tromol Jumat",369000,0],[7,"Jumat 4",22,"Operasional","Kafalah Kajian Rutin Rabu 22 Juli","Kafalah Kajian Rabu",0,500000],[7,"Jumat 4",23,"Operasional","Infaq Jamaah via BSI 21-23 jul","Infaq Jamaah",60000,0],[7,"Jumat 4",24,"Operasional","Kafalah Khatib Jumat 24 Juli 2026","Kafalah Khatib Jumat",0,500000],[7,"Jumat 5",24,"Operasional","Infaq Jamaah via BSI (24-30 jul)","Infaq Jamaah",811000,0],[7,"Jumat 5",27,"Operasional","Kotak Amal Tromol 24 Juli 2026","Kotak Amal Tromol Jumat",717000,0],[7,"Jumat 5",29,"Operasional","Kafalah Kajian Rutin Rabu 29 Juli","Kafalah Kajian Rabu",0,500000],[7,"Jumat 5",29,"Operasional","Biaya Takjil kudapan tgl 20 sd 24 Jul 26","Takjil & Kudapan",0,900000],[7,"Jumat 5",29,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[7,"Jumat 5",29,"Operasional","Kafalah Khatib Jumat 31 Juli 2026","Kafalah Khatib Jumat",0,500000],[7,"Jumat 3",14,"Santunan & Sosial","Infaq/Baksos ke Panti Asuhan Jabal Nur Bandar Lampung","Santunan & Sosial",0,2720718],[7,"Jumat 4",20,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",75000,0],[7,"Jumat 3",14,"Dunia Islam","Infaq/Baksos ke Panti Asuhan Jabal Nur Bandar Lampung","Santunan & Sosial",0,1139282],[7,"Jumat 4",20,"Dunia Islam","Kotak Amal Kaca Keg Dunia Islam","Kotak Amal Kaca",80000,0]);
+TRX.push([8,"Jumat 1",1,"Operasional","Bagi Hasil atau Bonus","Bagi Hasil Bank",1169,0],[8,"Jumat 1",1,"Operasional","Pajak","Biaya & Pajak Bank",0,234],[8,"Jumat 1",1,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",675000,0],[8,"Jumat 1",2,"Operasional","By. Adm. BSINet JUL 26","Biaya & Pajak Bank",0,10000],[8,"Jumat 1",3,"Operasional","Biaya Administrasi","Biaya & Pajak Bank",0,10000],[8,"Jumat 1",3,"Operasional","Kudapan Takjil tgl 27-31 jul","Takjil & Kudapan",0,900000],[8,"Jumat 1",3,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[8,"Jumat 1",3,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",100000,0],[8,"Jumat 1",3,"Operasional","Kotak Amal Tromol Jumat 31 Juli 2026","Kotak Amal Tromol Jumat",420000,0],[8,"Jumat 1",3,"Operasional","Belanja Kopi gula the Laundry","Perlengkapan & Konsumsi",0,350000],[8,"Jumat 1",4,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",40000,0],[8,"Jumat 1",5,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",20000,0],[8,"Jumat 1",5,"Operasional","Infaq dari Pegawai KPP Madya Balam Agustus 2026","Infaq Pegawai",4095000,0],[8,"Jumat 1",5,"Operasional","Kafalah Kajian Rutin Rabu 5 Agustus","Kafalah Kajian Rabu",0,500000],[8,"Jumat 1",6,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",20000,0],[8,"Jumat 1",7,"Operasional","Kafalah Khatib Jumat 7 Agustus 2026","Kafalah Khatib Jumat",0,500000],[8,"Jumat 2",7,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",175000,0],[8,"Jumat 2",8,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",10000,0],[8,"Jumat 2",9,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",10000,0],[8,"Jumat 2",10,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",30000,0],[8,"Jumat 2",11,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",30000,0],[8,"Jumat 2",11,"Operasional","Infaq dari Pegawai Kanwil Bela Agustus 2026","Infaq Pegawai",5740000,0],[8,"Jumat 2",12,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",10000,0],[8,"Jumat 2",12,"Operasional","Kafalah Kajian Rutin Rabu 12 Agustus","Kafalah Kajian Rabu",0,500000],[8,"Jumat 2",13,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",10000,0],[8,"Jumat 2",14,"Operasional","Kafalah Khatib Jumat 14 Agustus 2026","Kafalah Khatib Jumat",0,500000],[8,"Jumat 2",14,"Operasional","Kudapan Takjil tgl 3-7 Agustus","Takjil & Kudapan",0,1000000],[8,"Jumat 3",14,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",151000,0],[8,"Jumat 3",15,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",10000,0],[8,"Jumat 3",16,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",10000,0],[8,"Jumat 3",17,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",10000,0],[8,"Jumat 3",18,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",10000,0],[8,"Jumat 3",18,"Operasional","Kudapan Takjil tgl 10-14 Agustus","Takjil & Kudapan",0,1000000],[8,"Jumat 3",18,"Operasional","Biznet Home-IB-UBP Agustus 2026","Internet (Biznet)",0,166500],[8,"Jumat 3",18,"Operasional","Gaji Marbot bulan Agustus (2 orang)","Gaji/Upah Marbot",0,1500000],[8,"Jumat 3",18,"Operasional","DP Makan Siang Jumat Berkah","Kegiatan",0,900000],[8,"Jumat 3",18,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[8,"Jumat 3",19,"Operasional","Kafalah Kajian Rutin Rabu 19 Agustus","Kafalah Kajian Rabu",0,500000],[8,"Jumat 3",19,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",15000,0],[8,"Jumat 3",19,"Operasional","Tripanca 30 dus 220ml","Perlengkapan & Konsumsi",0,750000],[8,"Jumat 3",19,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[8,"Jumat 3",20,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",30000,0],[8,"Jumat 3",20,"Operasional","Belanja Teh kopi gula","Perlengkapan & Konsumsi",0,300000],[8,"Jumat 3",20,"Operasional","Beli Alat Pel","Perlengkapan & Konsumsi",0,200000],[8,"Jumat 3",20,"Operasional","Kafalah Khatib Jumat 21 Agustus 2026","Kafalah Khatib Jumat",0,500000],[8,"Jumat 4",21,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",526000,0],[8,"Jumat 4",21,"Operasional","Pelunasan Jumat Berkah Makan Siang Jamaah Masjid","Kegiatan",0,2240000],[8,"Jumat 4",21,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[8,"Jumat 4",21,"Operasional","Jumat Berkah Makan Siang (Tambahan Lauk Ikan Bakar)","Kegiatan",0,430000],[8,"Jumat 4",21,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[8,"Jumat 4",24,"Operasional","Kotak Amal Tromol Jumat pekan 1-3 Agustus","Kotak Amal Tromol Jumat",1432000,0],[8,"Jumat 4",26,"Operasional","Kafalah Kajian Rutin Rabu 26 Agustus","Kafalah Kajian Rabu",0,500000],[8,"Jumat 4",28,"Operasional","Infaq Jamaah via BSI 22-28 Agustus","Infaq Jamaah",80000,0],[8,"Jumat 4",28,"Operasional","Kafalah Khatib Jumat 28 Agustus 2026","Kafalah Khatib Jumat",0,500000],[8,"Jumat 5",28,"Operasional","Kudapan Takjil tgl 19-28 agust","Takjil & Kudapan",0,1875000],[8,"Jumat 5",28,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[8,"Jumat 5",31,"Operasional","Infaq Jamaah via BSI tgl 28-31 Agst","Infaq Jamaah",103000,0],[8,"Jumat 5",31,"Operasional","Bagi Hasil atau Bonus","Bagi Hasil Bank",1125,0],[8,"Jumat 5",31,"Operasional","Pajak","Biaya & Pajak Bank",0,225]);
+TRX.push([9,"Jumat 1",1,"Operasional","Infaq dari Pegawai KPP Madya Balam September 2026","Infaq Pegawai",4100000,0],[9,"Jumat 1",2,"Operasional","By. Adm. BSINet AUG 26","Biaya & Pajak Bank",0,10000],[9,"Jumat 1",2,"Operasional","Kafalah Kajian Rutin Rabu 2 September","Kafalah Kajian Rabu",0,500000],[9,"Jumat 1",3,"Operasional","Biaya Administrasi","Biaya & Pajak Bank",0,10000],[9,"Jumat 1",3,"Operasional","Infaq Jamaah via BSI tgl 1-3 Sep","Infaq Jamaah",41000,0],[9,"Jumat 1",3,"Operasional","Kafalah Khatib Jumat 4 September 2026","Kafalah Khatib Jumat",0,500000],[9,"Jumat 2",4,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",632748,0],[9,"Jumat 2",6,"Operasional","Infaq Jamaah via BSI 5-6 sep","Infaq Jamaah",22000,0],[9,"Jumat 2",7,"Operasional","Kotak Amal Tromol Jumat 4 Sept","Kotak Amal Tromol Jumat",887000,0],[9,"Jumat 2",7,"Operasional","Infaq dari Pegawai Kanwil Bela September 2026","Infaq Pegawai",5740000,0],[9,"Jumat 2",7,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",13000,0],[9,"Jumat 2",8,"Operasional","Gaji Marbot bulan September (2 orang)","Gaji/Upah Marbot",0,1500000],[9,"Jumat 2",8,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",12000,0],[9,"Jumat 2",8,"Operasional","Kudapan Takjil tgl 31 agst-4 Sept","Takjil & Kudapan",0,1050000],[9,"Jumat 2",8,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[9,"Jumat 2",9,"Operasional","Kafalah Kajian Rutin Rabu 9 September","Kafalah Kajian Rabu",0,500000],[9,"Jumat 2",10,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",12000,0],[9,"Jumat 2",10,"Operasional","Kafalah Khatib Jumat 11 September 2026","Kafalah Khatib Jumat",0,500000],[9,"Jumat 3",11,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",1160000,0],[9,"Jumat 3",14,"Operasional","Kotak Amal Tromol Jumat 11 Sept","Kotak Amal Tromol Jumat",737000,0],[9,"Jumat 3",16,"Operasional","Takjil Kudapan DKM 7-11 Sept","Takjil & Kudapan",0,1250000],[9,"Jumat 3",16,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[9,"Jumat 3",16,"Operasional","Kafalah Kajian Rutin Rabu 16 September","Kafalah Kajian Rabu",0,500000],[9,"Jumat 3",17,"Operasional","DP 50% Jumat Berkah tlg 18 Sept (140 nasi box)","Kegiatan",0,1825000],[9,"Jumat 3",17,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[9,"Jumat 3",17,"Operasional","Infaq Jamaah via BSI tgl 12-17 Sept","Infaq Jamaah",176000,0],[9,"Jumat 3",17,"Operasional","Kafalah Khatib Jumat 18 September 2026","Kafalah Khatib Jumat",0,500000],[9,"Jumat 4",18,"Operasional","Infaq Jumat Jamaah via BSI","Infaq Jamaah",957000,0],[9,"Jumat 4",18,"Operasional","kudapan takjil DKM 13-18 sept + Peliunasan nasibox jumat berkah","Takjil & Kudapan",0,3075000],[9,"Jumat 4",18,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[9,"Jumat 4",21,"Operasional","Kotak Amal Tromol Jumat 18 Sept","Kotak Amal Tromol Jumat",741000,0],[9,"Jumat 4",23,"Operasional","Kafalah Kajian Rutin Rabu 23 September","Kafalah Kajian Rabu",0,500000],[9,"Jumat 4",23,"Operasional","Belanja kopi teh gula dll","Perlengkapan & Konsumsi",0,400000],[9,"Jumat 4",24,"Operasional","Infaq Jamaah via BSI 19-24 Sept","Infaq Jamaah",64000,0],[9,"Jumat 4",24,"Operasional","Kafalah Khatib Jumat 25 September 2026","Kafalah Khatib Jumat",0,500000],[9,"Jumat 5",25,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",1137000,0],[9,"Jumat 5",28,"Operasional","Biznet Home-IB-UBP - September","Internet (Biznet)",0,166500],[9,"Jumat 5",28,"Operasional","Takjil Kudapan Masjid 21-25sep","Takjil & Kudapan",0,1250000],[9,"Jumat 5",28,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[9,"Jumat 5",28,"Operasional","Kotak Amal Tromol Jumat 25 Sept","Kotak Amal Tromol Jumat",514000,0],[9,"Jumat 5",30,"Operasional","Kafalah Kajian Rutin Rabu 30 September","Kafalah Kajian Rabu",0,500000],[9,"Jumat 5",30,"Operasional","Pemeliharaan AC Masjid Pajak","Biaya & Pajak Bank",0,1855000],[9,"Jumat 5",30,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[9,"Jumat 5",30,"Operasional","Bagi Hasil atau Bonus","Bagi Hasil Bank",1125,0],[9,"Jumat 5",30,"Operasional","Pajak","Biaya & Pajak Bank",0,225],[9,"Jumat 5",30,"Operasional","Infaq Jamaah via BSI 26 sep-1 okt (klaim dimajukan)","Infaq Jamaah",83000,0],[9,"Jumat 5",30,"Operasional","Kafalah Khatib Jumat 2 Oktober 2026","Kafalah Khatib Jumat",0,500000],[9,"Jumat 3",14,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",188000,0],[9,"Jumat 5",28,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",101000,0],[9,"Jumat 3",14,"Dunia Islam","Kotak Amal Kaca Keg Dunia Islam","Kotak Amal Kaca",53000,0],[9,"Jumat 5",28,"Dunia Islam","Kotak Amal Kaca Keg Dunia Islam","Kotak Amal Kaca",54000,0]);
+TRX.push([10,"Jumat 1",2,"Operasional","By. Adm. BSINet SEP 26","Biaya & Pajak Bank",0,10000],[10,"Jumat 1",2,"Operasional","Nasi Box Jumat Berkah DKMPajak","Biaya & Pajak Bank",0,2850000],[10,"Jumat 1",2,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[10,"Jumat 1",2,"Operasional","Infaq Jamaah via BSI 2 okt","Infaq Jamaah",597000,0],[10,"Jumat 1",3,"Operasional","Biaya Administrasi","Biaya & Pajak Bank",0,10000],[10,"Jumat 1",5,"Operasional","Kotak Amal Tromol Jumat 2 Oktober","Kotak Amal Tromol Jumat",525000,0],[10,"Jumat 1",6,"Operasional","Tripanca botol 220 30 dus","Perlengkapan & Konsumsi",0,750000],[10,"Jumat 1",6,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[10,"Jumat 1",6,"Operasional","Kudapan Takjil 28 sep - 2 okt","Takjil & Kudapan",0,1250000],[10,"Jumat 1",6,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[10,"Jumat 1",7,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[10,"Jumat 1",7,"Operasional","Infaq dari Pegawai Kanwil Bela Oktober 2026","Infaq Pegawai",5640000,0],[10,"Jumat 1",8,"Operasional","Infaq Jamaah via BSI periode 3-8 Oktober","Infaq Jamaah",162000,0],[10,"Jumat 1",8,"Operasional","Kafalah Khatib Jumat 9 Oktober 2026","Kafalah Khatib Jumat",0,500000],[10,"Jumat 2",9,"Operasional","Infaq Jamaah via BSI 9 okt","Infaq Jamaah",882000,0],[10,"Jumat 2",10,"Operasional","Infaq dari Pegawai KPP Madya Balam Oktober 2026","Infaq Pegawai",4045000,0],[10,"Jumat 2",13,"Operasional","Kotak Amal Tromol Jumat 9 Oktober","Kotak Amal Tromol Jumat",440000,0],[10,"Jumat 2",13,"Operasional","Belanja Laundry kopi sabun pewangi","Perlengkapan & Konsumsi",0,410000],[10,"Jumat 2",14,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[10,"Jumat 2",14,"Operasional","Gaji Marbot bulan Oktober (2 orang)","Gaji/Upah Marbot",0,1500000],[10,"Jumat 2",15,"Operasional","Takjil & Kudapan DKM 5-9 Okt","Takjil & Kudapan",0,1250000],[10,"Jumat 2",15,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[10,"Jumat 2",15,"Operasional","Kafalah Khatib Jumat 16 Oktober 2026","Kafalah Khatib Jumat",0,500000],[10,"Jumat 2",15,"Operasional","Infaq Jamaah via BSI 10-15 okt","Infaq Jamaah",64000,0],[10,"Jumat 3",16,"Operasional","Infaq Jamaah via BSI 16 okt","Infaq Jamaah",996000,0],[10,"Jumat 3",16,"Operasional","Infaq Jumat Berkah","Infaq Jamaah",1500000,0],[10,"Jumat 3",16,"Operasional","Jumat Berkah nasi Box 130","Kegiatan",0,2852000],[10,"Jumat 3",16,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[10,"Jumat 3",20,"Operasional","Kotak Amal Tromol Jumat 16 Oktober","Kotak Amal Tromol Jumat",535000,0],[10,"Jumat 3",20,"Operasional","Infaq dari Pak Widi (ex Kabid PPIP)","Infaq Jamaah",2000000,0],[10,"Jumat 3",21,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[10,"Jumat 3",22,"Operasional","Takjil & Kudapan DKM 12-16 Okt","Takjil & Kudapan",0,1250000],[10,"Jumat 3",22,"Operasional","Infaq Jamaah via BSI 17-22 okt","Infaq Jamaah",64000,0],[10,"Jumat 3",22,"Operasional","Kafalah Khatib Jumat 22 Oktober 2026","Kafalah Khatib Jumat",0,500000],[10,"Jumat 4",23,"Operasional","Infaq Jamaah via BSI 23 okt","Infaq Jamaah",447000,0],[10,"Jumat 4",23,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[10,"Jumat 4",26,"Operasional","Kotak Amal Tromol Jumat 23 Oktober","Kotak Amal Tromol Jumat",659000,0],[10,"Jumat 4",28,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[10,"Jumat 4",28,"Operasional","Beli tissue Batre","Perlengkapan & Konsumsi",0,100000],[10,"Jumat 4",29,"Operasional","Takjil & Kudapan DKM 19-23 Okt","Takjil & Kudapan",0,1250000],[10,"Jumat 4",29,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[10,"Jumat 4",29,"Operasional","Infaq Jamaah via BSI 24-29 okt","Infaq Jamaah",107000,0],[10,"Jumat 4",29,"Operasional","Kafalah Khatib Jumat 30 Oktober 2026","Kafalah Khatib Jumat",0,500000],[10,"Jumat 4",26,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",209000,0]);
+TRX.push([11,"Jumat 1",1,"Operasional","Infaq Jamaah via BSI 30 Okt (dicatat november)","Infaq Jamaah",1067000,0],[11,"Jumat 1",1,"Operasional","Bagi Hasil atau Bonus (dicatat november)","Bagi Hasil Bank",895,0],[11,"Jumat 1",1,"Operasional","Pajak (dicatat november)","Biaya & Pajak Bank",0,179],[11,"Jumat 1",2,"Operasional","By. Adm. BSINet OCT 26","Biaya & Pajak Bank",0,10000],[11,"Jumat 1",2,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",52000,0],[11,"Jumat 1",2,"Operasional","Kotak Amal Tromol Jumat 30 Oktober","Kotak Amal Tromol Jumat",452000,0],[11,"Jumat 1",3,"Operasional","Biaya Administrasi","Biaya & Pajak Bank",0,10000],[11,"Jumat 1",3,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",2000,0],[11,"Jumat 1",4,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",2000,0],[11,"Jumat 1",4,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[11,"Jumat 1",5,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",27000,0],[11,"Jumat 1",5,"Operasional","Takjil & Kudapan DKM 26-30 Okt","Takjil & Kudapan",0,1250000],[11,"Jumat 1",5,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[11,"Jumat 1",5,"Operasional","Biznet Home-IB-UBP","Internet (Biznet)",0,166500],[11,"Jumat 1",5,"Operasional","Kafalah Khatib Jumat 6 Nov 2026","Kafalah Khatib Jumat",0,500000],[11,"Jumat 2",6,"Operasional","Infaq Jamaah via BSI 6 Nov","Infaq Jamaah",288871,0],[11,"Jumat 2",6,"Operasional","Infaq dari Pegawai KPP Madya Balam November 2026","Infaq Pegawai",4045000,0],[11,"Jumat 2",9,"Operasional","Takjil & Kudapan 2-6 nov","Takjil & Kudapan",0,1250000],[11,"Jumat 2",9,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[11,"Jumat 2",9,"Operasional","Kotak Amal Tromol Jumat 6 November","Kotak Amal Tromol Jumat",500000,0],[11,"Jumat 2",9,"Operasional","Gaji Marbot bulan November (2 orang)","Gaji/Upah Marbot",0,1500000],[11,"Jumat 2",9,"Operasional","Infaq dari Pegawai Kanwil Bela November 2026","Infaq Pegawai",5590000,0],[11,"Jumat 2",10,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",22000,0],[11,"Jumat 2",11,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",2000,0],[11,"Jumat 2",11,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[11,"Jumat 2",12,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",2000,0],[11,"Jumat 2",12,"Operasional","Kafalah Khatib Jumat 13 Nov 2026","Kafalah Khatib Jumat",0,500000],[11,"Jumat 3",13,"Operasional","Infaq Jumat Jamaah via BSI","Infaq Jamaah",431000,0],[11,"Jumat 3",16,"Operasional","Kotak Amal Tromol Jumat 13 November","Kotak Amal Tromol Jumat",527000,0],[11,"Jumat 3",16,"Operasional","Belanja Kopi teh gula batre dll","Perlengkapan & Konsumsi",0,500000],[11,"Jumat 3",18,"Operasional","Takjil & Kudapan 9-13 nov","Takjil & Kudapan",0,1250000],[11,"Jumat 3",18,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[11,"Jumat 3",18,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[11,"Jumat 3",19,"Operasional","DP Nasi Kotak Jumat Berkah 20 Nov","Kegiatan",0,1000000],[11,"Jumat 3",19,"Operasional","Infaq Jumat Jamaah via BSI","Infaq Jamaah",55000,0],[11,"Jumat 3",19,"Operasional","Kafalah Khatib Jumat 20 Nov 2026","Kafalah Khatib Jumat",0,500000],[11,"Jumat 4",20,"Operasional","Pelunasan nasi kotak masjid pjk - Jumat Berkah","Kegiatan",0,1800000],[11,"Jumat 4",20,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[11,"Jumat 4",20,"Operasional","Infaq Jumat Jamaah via BSI","Infaq Jamaah",559000,0],[11,"Jumat 4",25,"Operasional","Kotak Amal Tromol Jumat 20 Nov","Kotak Amal Tromol Jumat",565000,0],[11,"Jumat 4",25,"Operasional","Kotak Amal Kaca Operasional Masjid","Kotak Amal Kaca",72000,0],[11,"Jumat 4",25,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[11,"Jumat 4",25,"Operasional","Takjil & Kudapan 16-20 nov","Takjil & Kudapan",0,1250000],[11,"Jumat 4",25,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[11,"Jumat 4",26,"Operasional","Konsumsi acara doa bersama @Rumdin Kakanwil","Pengeluaran Lain-lain",0,2000000],[11,"Jumat 4",26,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[11,"Jumat 4",26,"Operasional","Infaq Jumat Jamaah via BSI","Infaq Jamaah",2000,0],[11,"Jumat 4",26,"Operasional","Kafalah Khatib Jumat 27 Nov 2026","Kafalah Khatib Jumat",0,500000],[11,"Jumat 4",25,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",153000,0]);
+TRX.push([12,"Jumat 1",1,"Operasional","Infaq Jamaah via BSI Jumat 27 Nov (dicatat Desember)","Infaq Jamaah",830500,0],[12,"Jumat 1",1,"Operasional","Bagi Hasil atau Bonus Nov (dicatat Desember)","Bagi Hasil Bank",1076,0],[12,"Jumat 1",1,"Operasional","Pajak Nov (dicatat Desember)","Biaya & Pajak Bank",0,215],[12,"Jumat 1",1,"Operasional","Takjil Kudapan tgl 23-27 Nov","Takjil & Kudapan",0,1250000],[12,"Jumat 1",1,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[12,"Jumat 1",1,"Operasional","Belanja Tripanca botol 220 30 dus","Perlengkapan & Konsumsi",0,750000],[12,"Jumat 1",1,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[12,"Jumat 1",1,"Operasional","Kotak Amal Tromol Jumat 27 Nov","Kotak Amal Tromol Jumat",680000,0],[12,"Jumat 1",2,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[12,"Jumat 1",2,"Operasional","By. Adm. BSINet NOV 26","Biaya & Pajak Bank",0,10000],[12,"Jumat 1",3,"Operasional","Biaya Administrasi Bank","Biaya & Pajak Bank",0,11000],[12,"Jumat 1",3,"Operasional","Infaq Jamaah via BSI (tgl 1-3 Des)","Infaq Jamaah",211000,0],[12,"Jumat 1",3,"Operasional","Infaq dari Pegawai KPP Madya Balam Desember 2026","Infaq Pegawai",4050000,0],[12,"Jumat 1",3,"Operasional","Kafalah Khatib Jumat 4 Des 2026","Kafalah Khatib Jumat",0,500000],[12,"Jumat 2",4,"Operasional","Infaq Jamaah via BSI Jumat 4 Des","Infaq Jamaah",587699,0],[12,"Jumat 2",7,"Operasional","Biznet Home-IB-UBP Desember","Internet (Biznet)",0,166500],[12,"Jumat 2",7,"Operasional","Kotak Amal Tromol Jumat 4 Des","Kotak Amal Tromol Jumat",705000,0],[12,"Jumat 2",7,"Operasional","Kotak Amal Kaca Operasional Masjid","Kotak Amal Kaca",160000,0],[12,"Jumat 2",7,"Operasional","Infaq dari Pegawai Kanwil Bela Desember 2026","Infaq Pegawai",5590000,0],[12,"Jumat 2",8,"Operasional","Takjil Kudapan tgl 30 nov-4 des","Takjil & Kudapan",0,1250000],[12,"Jumat 2",8,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[12,"Jumat 2",9,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[12,"Jumat 2",9,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",4000,0],[12,"Jumat 2",10,"Operasional","Gaji Marbot bulan Desember (2 orang)","Gaji/Upah Marbot",0,1500000],[12,"Jumat 2",10,"Operasional","Kafalah Khatib Jumat 11 Des 2026","Kafalah Khatib Jumat",0,500000],[12,"Jumat 3",11,"Operasional","Infaq Jamaah via BSI Jumat 11 Des","Infaq Jamaah",744000,0],[12,"Jumat 3",14,"Operasional","Kotak Amal Tromol Jumat 11 Des","Kotak Amal Tromol Jumat",600000,0],[12,"Jumat 3",14,"Operasional","Takjil Kudapan tgl 7 - 11 Des","Takjil & Kudapan",0,1250000],[12,"Jumat 3",14,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,4500],[12,"Jumat 3",16,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[12,"Jumat 3",17,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",52000,0],[12,"Jumat 3",17,"Operasional","Kafalah Khatib Jumat 18 Des 2026","Kafalah Khatib Jumat",0,500000],[12,"Jumat 4",18,"Operasional","Infaq Jamaah via BSI Jumat 18 Des","Infaq Jamaah",767000,0],[12,"Jumat 4",18,"Operasional","Makan Siang Jumat Berkah DKM","Kegiatan",0,2375000],[12,"Jumat 4",18,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[12,"Jumat 4",22,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",12000,0],[12,"Jumat 4",22,"Operasional","Takjil Kudapan tgl 14 - 21 Des","Takjil & Kudapan",0,1400000],[12,"Jumat 4",22,"Operasional","Biaya Pemindahbukuan e-Banking","Biaya & Pajak Bank",0,6500],[12,"Jumat 4",23,"Operasional","Kotak Amal Tromol Jumat 18 Des","Kotak Amal Tromol Jumat",595000,0],[12,"Jumat 4",23,"Operasional","Kotak Amal Kaca Operasional Masjid","Kotak Amal Kaca",102000,0],[12,"Jumat 4",24,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",2000,0],[12,"Jumat 5",25,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",2000,0],[12,"Jumat 5",26,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",2000,0],[12,"Jumat 5",29,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",2000,0],[12,"Jumat 5",29,"Operasional","Belanja Kopi teh gula batre dll","Perlengkapan & Konsumsi",0,400000],[12,"Jumat 5",29,"Operasional","Uang kembalian belanja","Pemasukan Lain-lain",10000,0],[12,"Jumat 5",30,"Operasional","Kafalah Kajian Rutin Rabu","Kafalah Kajian Rabu",0,500000],[12,"Jumat 5",30,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",2000,0],[12,"Jumat 5",31,"Operasional","Bagi Hasil atau Bonus","Bagi Hasil Bank",1036,0],[12,"Jumat 5",31,"Operasional","Pajak","Biaya & Pajak Bank",0,207],[12,"Jumat 5",31,"Operasional","Infaq Jamaah via BSI","Infaq Jamaah",2000,0],[12,"Jumat 2",7,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",90000,0],[12,"Jumat 4",23,"Santunan & Sosial","Kotak Amal Kaca Yatim Piatu dan Kegi Sosial","Kotak Amal Kaca",126000,0],[12,"Jumat 4",23,"Dunia Islam","Kotak Amal Kaca Keg Dunia Islam","Kotak Amal Kaca",32000,0]);
+// DATA-END
+const TAHUN_TUTUP = true; // ubah ke true setelah tutup buku akhir tahun (judul berubah menjadi Laporan Akhir Tahun)
+const ARSIP = []; // tahun yang sudah diarsipkan di folder arsip/, mis. ["2026"]; diisi oleh scripts/tutup_tahun.py
+const TGL_INPUT = "31 Desember 2026"; // tanggal terakhir data diinput/diperbarui
+// ▲▲ ------------------------------------------------------------------ ▲▲
+
+if(window.Chart){ Chart.defaults.font.family = "'Plus Jakarta Sans',system-ui,Arial,sans-serif"; }
+const rp = n => (n<0?"(":"") + Math.abs(Math.round(n)).toLocaleString("id-ID") + (n<0?")":"");
+const B = DATA.bulan, P = DATA.pekan, last = B[B.length-1] || {};
+// Tahun buku diambil otomatis dari data (mis. "Januari 2027" -> "2027"), jadi tidak ada angka tahun yang ditulis manual.
+const TAHUN = (B[0] && B[0].m.split(" ")[1]) || String(new Date().getFullYear());
+document.querySelectorAll(".thn").forEach(el => el.textContent = TAHUN);
+const totIn = B.reduce((a,x)=>a+x.in,0), totOut = B.reduce((a,x)=>a+x.out,0);
+document.getElementById("upd").textContent = DATA.update;
+document.getElementById("updtgl").textContent = TGL_INPUT;
+
+const cards = [
+  ["SALDO KAS TERKINI", last.ak, "per akhir "+DATA.update, "#2F5D62"],
+  ["TOTAL PEMASUKAN "+TAHUN, totIn, B.length+" bulan tercatat", "#2E7D5B"],
+  ["TOTAL PENGELUARAN "+TAHUN, totOut, B.length+" bulan tercatat", "#B5543C"],
+  ["SELISIH PEMASUKAN − PENGELUARAN "+TAHUN, totIn-totOut, (totIn>=totOut?"Surplus":"Defisit"), "#C9A961"]];
+document.getElementById("cardsInner").innerHTML = cards.map(c =>
+  `<div class="card" style="--c:${c[3]}"><small>${c[0]}</small><b>${rp(c[1]||0)}</b><i>${c[2]}</i></div>`).join("");
+
+// pilihan bulan & pekan
+const selM = document.getElementById("selM"), selP = document.getElementById("selP");
+selM.innerHTML = B.map(x=>`<option>${x.m}</option>`).join("");
+selM.value = last.m;
+function fillP(){
+  const list = P.filter(x=>x.m===selM.value);
+  selP.innerHTML = list.map(x=>`<option>${x.p}</option>`).join("");
+  const withData = list.filter(x=>x.in||x.out); if(withData.length) selP.value = withData[withData.length-1].p;
+}
+let donut;
+function render(){
+  const w = P.find(x=>x.m===selM.value && x.p===selP.value);
+  document.getElementById("weekly").innerHTML = w ? `
+    <div class="scroll"><table class="wk">
+      <thead><tr><th>Uraian</th><th>Jumlah (Rp)</th></tr></thead>
+      <tbody>
+        <tr class="r0"><td>${w.la}</td><td>${rp(w.sa)}</td></tr>
+        <tr class="r1"><td>Pemasukan pekan ${w.p}</td><td class="in">+ ${rp(w.in)}</td></tr>
+        <tr class="r2"><td>Pengeluaran pekan ${w.p}</td><td class="out">&minus; ${rp(w.out)}</td></tr>
+      </tbody>
+      <tfoot><tr><td>${w.lb.toUpperCase()}</td><td>${rp(w.ak)}</td></tr></tfoot>
+    </table></div>` : "Data tidak tersedia";
+  const m = B.find(x=>x.m===selM.value);
+  document.getElementById("kompTitle").textContent = "Komposisi Kas - Akhir " + m.m;
+  document.getElementById("komp").innerHTML = `
+    <tr><th style="text-align:left">Jenis Kas</th><th style="text-align:right">Saldo</th></tr>
+    <tr><td>Kas Operasional Masjid</td><td>${rp(m.ko)}</td></tr>
+    <tr><td>Kas Santunan Yatim &amp; Sosial</td><td>${rp(m.ks)}</td></tr>
+    <tr><td>Kas Kegiatan Dunia Islam</td><td>${rp(m.kd)}</td></tr>
+    <tr><td><b>JUMLAH</b></td><td><b>${rp(m.ko+m.ks+m.kd)}</b></td></tr>`;
+  const vals = [m.ko,m.ks,m.kd];
+  if(donut){donut.data.datasets[0].data = vals; donut.update();}
+  else donut = new Chart(chDonut,{type:"doughnut",data:{labels:["Operasional","Santunan Yatim & Sosial","Dunia Islam"],
+    datasets:[{data:vals,backgroundColor:["#2F5D62","#C9A961","#9DBFB9"]}]},
+    options:{cutout:"55%",plugins:{legend:{position:"bottom"}}}});
+}
+selM.onchange = ()=>{fillP();render();}; selP.onchange = render;
+fillP(); render();
+
+// grafik
+const lbl = B.map(x=>x.m.split(" ")[0].slice(0,3));
+const jt = {ticks:{callback:v=>(v/1e6)+" jt"},grid:{color:"#E3ECEA"}};
+new Chart(chLine,{type:"line",data:{labels:lbl,datasets:[{label:"Saldo Akhir",data:B.map(x=>x.ak),
+  borderColor:"#2F5D62",backgroundColor:"#C9A961",pointRadius:5,tension:.25}]},
+  options:{plugins:{legend:{display:false}},scales:{y:jt}}});
+new Chart(chBar,{type:"bar",data:{labels:lbl,datasets:[
+  {label:"Pemasukan",data:B.map(x=>x.in),backgroundColor:"#5B8E8A"},
+  {label:"Pengeluaran",data:B.map(x=>x.out),backgroundColor:"#D49A86"}]},
+  options:{plugins:{legend:{position:"bottom"}},scales:{y:jt}}});
+
+// tabel bulanan
+document.getElementById("tbl").innerHTML =
+  `<thead><tr><th>Bulan</th><th>Saldo Awal</th><th>Pemasukan</th><th>Pengeluaran</th><th>Selisih</th><th>Saldo Akhir</th></tr></thead><tbody>` +
+  B.map(x=>`<tr><td>${x.m}</td><td>${rp(x.sa)}</td><td class="in">${rp(x.in)}</td><td class="out">${rp(x.out)}</td>
+    <td class="${x.in-x.out<0?'out':''}">${rp(x.in-x.out)}</td><td>${rp(x.ak)}</td></tr>`).join("") +
+  `</tbody><tfoot><tr><td>TOTAL ${TAHUN}</td><td>${rp(B[0]?B[0].sa:0)}</td><td>${rp(totIn)}</td><td>${rp(totOut)}</td><td>${rp(totIn-totOut)}</td><td>${rp(last.ak||0)}</td></tr></tfoot>`;
+</script>
+<script>
+// ===== Rincian Pemasukan & Pengeluaran per Akun (membaca DATA & TRX di atas) =====
+(function(){
+  if(typeof DATA==="undefined" || !DATA.bulan || !DATA.bulan.length) return;
+  const bln = DATA.bulan;
+  const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");
+  const num = n => n ? fmt(n) : "-";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const T = (typeof TRX!=="undefined" ? TRX : []).map((r,ix)=>({ix:ix,m:r[0],p:r[1],d:r[2],kas:r[3],u:r[4],a:r[5],i:r[6]||0,o:r[7]||0}));
+  const pn = p => parseInt(String(p).replace(/\D/g,""),10) || 0;
+  const mShort = i => bln[i-1].m.split(" ")[0].slice(0,3);
+
+  const sM = document.getElementById("rcM"), sP = document.getElementById("rcP"), sJ = document.getElementById("rcJ");
+  const elAkun = document.getElementById("rcAkun"), elTrx = document.getElementById("rcTrx"), elHead = document.getElementById("rcTrxHead");
+  if(!sM||!sP||!sJ||!elAkun||!elTrx||!elHead) return;
+
+  let selAcc = null;   // {a: nama akun, k: "i"|"o"}
+
+  sM.innerHTML = bln.map((x,i)=>`<option value="${i+1}">${esc(x.m)}</option>`).join("");
+  sM.value = String(bln.length);
+
+  function fillPekan(){
+    const m = +sM.value;
+    const ps = Array.from(new Set(T.filter(t=>t.m===m).map(t=>t.p))).sort((a,b)=>pn(a)-pn(b));
+    sP.innerHTML = `<option value="">Semua pekan</option>` + ps.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join("");
+    sP.value = "";
+  }
+
+  function agg(field, m, p){
+    const map = {};
+    T.forEach(t=>{
+      const v = t[field]; if(!v || t.m>m) return;
+      const o = map[t.a] || (map[t.a] = {a:t.a, pk:0, bl:0, th:0});
+      o.th += v;
+      if(t.m===m){ o.bl += v; if(!p || t.p===p) o.pk += v; }
+    });
+    return Object.values(map).filter(o=>o.pk||o.bl||o.th)
+      .sort((x,y)=> (y.bl-x.bl) || (y.th-x.th) || x.a.localeCompare(y.a));
+  }
+
+  function groupHtml(title, cls, field, k, m, p){
+    const rows = agg(field, m, p);
+    const tot = rows.reduce((s,o)=>({pk:s.pk+o.pk, bl:s.bl+o.bl, th:s.th+o.th}), {pk:0,bl:0,th:0});
+    let h = `<tr class="grp"><td colspan="4" class="${cls}">${title}</td></tr>`;
+    if(!rows.length) h += `<tr><td colspan="4" style="color:#888">Tidak ada data.</td></tr>`;
+    h += rows.map(o=>{
+      const on = selAcc && selAcc.a===o.a && selAcc.k===k ? " sel" : "";
+      return `<tr class="${on.trim()}"><td><span class="lnk" data-a="${esc(o.a)}" data-k="${k}">${esc(o.a)}</span></td><td>${num(o.pk)}</td><td>${num(o.bl)}</td><td>${num(o.th)}</td></tr>`;
+    }).join("");
+    h += `<tr class="sub"><td>Subtotal ${title.toLowerCase()}</td><td>${num(tot.pk)}</td><td>${num(tot.bl)}</td><td>${num(tot.th)}</td></tr>`;
+    return h;
+  }
+
+  function render(){
+    const m = +sM.value, p = sP.value, j = sJ.value;
+    const pLabel = p ? p : "Semua pekan";
+    const head = `<tr><th style="text-align:left">Akun</th><th>${esc(pLabel)}</th><th>Bulan ${esc(mShort(m))}</th><th>s.d. ${esc(mShort(m))} ${TAHUN}</th></tr>`;
+    let body = "";
+    if(j!=="in")  body += groupHtml("PENGELUARAN","out","o","o",m,p);
+    if(j!=="out") body += groupHtml("PEMASUKAN","in","i","i",m,p);
+    if(j==="all") body = groupHtml("PEMASUKAN","in","i","i",m,p) + groupHtml("PENGELUARAN","out","o","o",m,p);
+    elAkun.innerHTML = head + body;
+
+    // daftar transaksi sesuai filter
+    let list = T.filter(t=>t.m===m && (!p || t.p===p));
+    if(j==="in")  list = list.filter(t=>t.i>0);
+    if(j==="out") list = list.filter(t=>t.o>0);
+    if(selAcc)    list = list.filter(t=>t.a===selAcc.a && (selAcc.k==="i" ? t.i>0 : t.o>0));
+    list.sort((x,y)=> (x.d-y.d) || (x.ix-y.ix));
+    const sumI = list.reduce((s,t)=>s+t.i,0), sumO = list.reduce((s,t)=>s+t.o,0);
+
+    const jLabel = j==="in" ? "Pemasukan" : j==="out" ? "Pengeluaran" : "Pemasukan & Pengeluaran";
+    elHead.innerHTML = `Daftar Transaksi &mdash; ${esc(bln[m-1].m)} &bull; ${esc(pLabel)} &bull; ${jLabel}` +
+      (selAcc ? ` <span class="chip">Akun: ${esc(selAcc.a)} <a href="#" id="rcClear" title="Tampilkan semua akun">&times;</a></span>` : "");
+
+    elTrx.innerHTML = `<thead><tr><th style="text-align:left">Tgl</th><th class="txt">Pekan</th><th class="txt">Kas</th><th class="txt">Uraian</th><th class="txt">Akun</th><th>Masuk</th><th>Keluar</th></tr></thead><tbody>` +
+      (list.length ? list.map(t=>`<tr><td>${t.d} ${esc(mShort(t.m))}</td><td class="txt">${esc(t.p)}</td><td class="txt">${esc(t.kas)}</td><td class="txt">${esc(t.u)}</td><td class="txt">${esc(t.a)}</td><td class="${t.i?'in':''}">${num(t.i)}</td><td class="${t.o?'out':''}">${num(t.o)}</td></tr>`).join("")
+                    : `<tr><td colspan="7" style="text-align:center;color:#888">Tidak ada transaksi.</td></tr>`) +
+      `</tbody><tfoot><tr><td colspan="5" style="text-align:left">TOTAL (${list.length} transaksi)</td><td>${fmt(sumI)}</td><td>${fmt(sumO)}</td></tr></tfoot>`;
+  }
+
+  elAkun.addEventListener("click", e=>{
+    const el = e.target.closest(".lnk"); if(!el) return;
+    const a = el.getAttribute("data-a"), k = el.getAttribute("data-k");
+    selAcc = (selAcc && selAcc.a===a && selAcc.k===k) ? null : {a:a, k:k};
+    render();
+    if(selAcc) elHead.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+  elHead.addEventListener("click", e=>{
+    if(e.target && e.target.id==="rcClear"){ e.preventDefault(); selAcc = null; render(); }
+  });
+  sM.addEventListener("change", ()=>{ selAcc=null; fillPekan(); render(); });
+  sP.addEventListener("change", ()=>{ selAcc=null; render(); });
+  sJ.addEventListener("change", ()=>{ selAcc=null; render(); });
+
+  fillPekan(); render();
+})();
+</script>
+<script>
+// ===== Unduh laporan PDF (dibuat di browser dengan jsPDF) =====
+(function(){
+  const NAMA="Masjid Sholahuddin", INST="Kanwil DJP Bengkulu dan Lampung";
+  const TEAL=[47,93,98], GOLD=[201,169,97];
+  const fm = n => (n<0?"(":"")+Math.abs(Math.round(n)).toLocaleString("id-ID")+(n<0?")":"");
+  const dash = n => n ? fm(n) : "-";
+  const selB=document.getElementById("dlBulan"), msg=document.getElementById("dlMsg");
+  selB.innerHTML=B.map(x=>`<option>${x.m}</option>`).join(""); selB.value=last.m;
+  const tahun=TAHUN;
+  const judulT=TAHUN_TUTUP?"Laporan Keuangan Akhir Tahun "+tahun:"Laporan Keuangan Tahunan "+tahun+" (Sementara)";
+  document.getElementById("dlTahunJudul").textContent=judulT;
+  document.getElementById("dlTahunKet").textContent=TAHUN_TUTUP
+    ? "Laporan akhir tahun "+tahun+" seluruh bulan: ringkasan bulanan, komposisi kas, dan rekap per akun."
+    : "Laporan sementara s/d "+DATA.update+". Setelah tutup tahun, laporan ini otomatis berjudul Laporan Akhir Tahun.";
+  function ok(){ if(window.jspdf && window.jspdf.jsPDF && (new window.jspdf.jsPDF()).autoTable) return true;
+    msg.textContent="Pustaka PDF belum termuat. Periksa koneksi internet lalu muat ulang halaman."; return false; }
+  function kop(doc,judul,sub){
+    const W=doc.internal.pageSize.getWidth();
+    doc.setFillColor(...TEAL); doc.rect(0,0,W,26,"F");
+    doc.setTextColor(255); doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.text("LAPORAN KEUANGAN "+NAMA.toUpperCase(),W/2,11,{align:"center"});
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.text(INST,W/2,17,{align:"center"});
+    doc.setTextColor(38,57,59); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(judul,W/2,36,{align:"center"});
+    doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(100); doc.text(sub,W/2,42,{align:"center"});
+    doc.setTextColor(0); return 48;
+  }
+  function h(doc,y,t){ if(y>265){doc.addPage();y=18;} doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.setTextColor(...TEAL); doc.text(t,14,y); doc.setTextColor(0); return y+2; }
+  const base={theme:"grid",styles:{fontSize:8.5,cellPadding:1.8,lineColor:[210,220,218],lineWidth:.1},headStyles:{fillColor:TEAL,textColor:255,halign:"center"},
+    footStyles:{fillColor:[234,243,241],textColor:[38,57,59],fontStyle:"bold"},margin:{left:14,right:14}};
+  const R={halign:"right"};
+  function after(doc){ return doc.lastAutoTable.finalY+8; }
+  function ttd(doc,y,tgl){
+    if(y>235){doc.addPage();y=20;}
+    const W=doc.internal.pageSize.getWidth();
+    doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(0);
+    doc.text("Bengkulu/Bandar Lampung, "+tgl,W-14,y,{align:"right"});
+    doc.text("Mengetahui,",40,y+7,{align:"center"}); doc.text("Dibuat oleh,",W-45,y+7,{align:"center"});
+    doc.text("Ketua DKM",40,y+13,{align:"center"}); doc.text("Bendahara",W-45,y+13,{align:"center"});
+    doc.line(20,y+40,62,y+40); doc.line(W-66,y+40,W-24,y+40);
+    doc.setFontSize(8); doc.setTextColor(120); doc.text("(nama jelas & tanda tangan)",41,y+44,{align:"center"}); doc.text("(nama jelas & tanda tangan)",W-45,y+44,{align:"center"});
+  }
+  function foot(doc){
+    const n=doc.internal.getNumberOfPages(), W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight();
+    for(let i=1;i<=n;i++){ doc.setPage(i); doc.setFontSize(8); doc.setTextColor(130);
+      doc.text(NAMA+" - "+INST+" | dicetak "+new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}),14,H-8);
+      doc.text("Halaman "+i+" / "+n,W-14,H-8,{align:"right"}); }
+  }
+  function perAkun(list){
+    const m={}; list.forEach(x=>{const k=x[5]; m[k]=m[k]||[0,0]; m[k][0]+=x[6]; m[k][1]+=x[7];});
+    return Object.entries(m).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1]));
+  }
+  function tabelAkun(doc,y,list){
+    const rows=perAkun(list); let ti=0,to=0; rows.forEach(r=>{ti+=r[1][0];to+=r[1][1];});
+    doc.autoTable({...base,startY:y,head:[["Akun","Pemasukan (Rp)","Pengeluaran (Rp)"]],
+      body:rows.map(r=>[r[0],{content:dash(r[1][0]),styles:R},{content:dash(r[1][1]),styles:R}]),
+      foot:[["TOTAL",{content:fm(ti),styles:R},{content:fm(to),styles:R}]],columnStyles:{0:{cellWidth:90}}});
+    return after(doc);
+  }
+  function komposisi(doc,y,m){
+    doc.autoTable({...base,startY:y,head:[["Jenis Kas","Saldo Akhir (Rp)"]],
+      body:[["Kas Operasional Masjid",{content:fm(m.ko),styles:R}],["Kas Santunan Yatim & Sosial",{content:fm(m.ks),styles:R}],["Kas Kegiatan Dunia Islam",{content:fm(m.kd),styles:R}]],
+      foot:[["JUMLAH",{content:fm(m.ko+m.ks+m.kd),styles:R}]],columnStyles:{0:{cellWidth:90}}});
+    return after(doc);
+  }
+  function bulanan(nama){
+    const idx=B.findIndex(x=>x.m===nama), m=B[idx]; if(idx<0) return;
+    const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+    const trx=TRX.filter(x=>x[0]===idx+1).sort((a,b)=>a[2]-b[2]);
+    let y=kop(doc,"Laporan Keuangan Bulan "+m.m,"Periode 1 s/d akhir "+m.m+" | Data per "+TGL_INPUT);
+    y=h(doc,y,"A. Ringkasan Kas");
+    doc.autoTable({...base,startY:y,body:[
+      ["Saldo awal bulan",{content:fm(m.sa),styles:R}],["Total pemasukan",{content:"+ "+fm(m.in),styles:{...R,textColor:[46,125,91]}}],
+      ["Total pengeluaran",{content:"- "+fm(m.out),styles:{...R,textColor:[181,84,60]}}]],
+      foot:[["SALDO AKHIR BULAN",{content:fm(m.ak),styles:R}]],columnStyles:{0:{cellWidth:90}}});
+    y=after(doc);
+    y=h(doc,y,"B. Komposisi Kas Akhir Bulan"); y=komposisi(doc,y,m);
+    y=h(doc,y,"C. Rekap Pekanan (Jumatan)");
+    const wk=P.filter(x=>x.m===nama);
+    doc.autoTable({...base,startY:y,head:[["Pekan","Saldo Awal","Pemasukan","Pengeluaran","Saldo Akhir"]],
+      body:wk.map(x=>[x.p+" ("+x.lb.replace("Saldo per ","s/d ")+")",{content:fm(x.sa),styles:R},{content:dash(x.in),styles:R},{content:dash(x.out),styles:R},{content:fm(x.ak),styles:R}]),
+      columnStyles:{0:{cellWidth:62}}});
+    y=after(doc);
+    y=h(doc,y,"D. Rekap Pemasukan & Pengeluaran per Akun"); y=tabelAkun(doc,y,trx);
+    y=h(doc,y,"E. Rincian Transaksi");
+    const ti=trx.reduce((a,x)=>a+x[6],0), to=trx.reduce((a,x)=>a+x[7],0);
+    doc.autoTable({...base,startY:y,styles:{...base.styles,fontSize:7.5},
+      head:[["Tgl","Jenis Kas","Uraian","Akun","Masuk","Keluar"]],
+      body:trx.map(x=>[x[2],x[3],x[4],x[5],{content:dash(x[6]),styles:R},{content:dash(x[7]),styles:R}]),
+      foot:[[{content:"TOTAL ("+trx.length+" transaksi)",colSpan:4},{content:fm(ti),styles:R},{content:fm(to),styles:R}]],
+      columnStyles:{0:{cellWidth:9,halign:"center"},1:{cellWidth:24},2:{cellWidth:"auto"},3:{cellWidth:30},4:{cellWidth:20},5:{cellWidth:20}}});
+    ttd(doc,after(doc)+4,"........ "+m.m);
+    foot(doc); doc.save("Laporan-Keuangan-Masjid-Sholahuddin-"+m.m.replace(" ","-")+".pdf");
+  }
+  function tahunan(){
+    const doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+    const per=TAHUN_TUTUP?"Periode 1 Januari s/d 31 Desember "+tahun:"Periode 1 Januari s/d akhir "+last.m+" (sementara)";
+    let y=kop(doc,judulT.replace(/ \(Sementara\)/,""),per+" | Data per "+TGL_INPUT);
+    y=h(doc,y,"A. Ringkasan Tahun");
+    doc.autoTable({...base,startY:y,body:[
+      ["Saldo awal tahun",{content:fm(B[0].sa),styles:R}],["Total pemasukan",{content:"+ "+fm(totIn),styles:{...R,textColor:[46,125,91]}}],
+      ["Total pengeluaran",{content:"- "+fm(totOut),styles:{...R,textColor:[181,84,60]}}],
+      ["Selisih ("+(totIn>=totOut?"surplus":"defisit")+")",{content:fm(totIn-totOut),styles:R}]],
+      foot:[["SALDO AKHIR",{content:fm(last.ak),styles:R}]],columnStyles:{0:{cellWidth:90}}});
+    y=after(doc);
+    y=h(doc,y,"B. Komposisi Kas Akhir Periode"); y=komposisi(doc,y,last);
+    y=h(doc,y,"C. Ringkasan Bulanan");
+    doc.autoTable({...base,startY:y,head:[["Bulan","Saldo Awal","Pemasukan","Pengeluaran","Selisih","Saldo Akhir"]],
+      body:B.map(x=>[x.m,{content:fm(x.sa),styles:R},{content:fm(x.in),styles:R},{content:fm(x.out),styles:R},{content:fm(x.in-x.out),styles:R},{content:fm(x.ak),styles:R}]),
+      foot:[["TOTAL",{content:fm(B[0].sa),styles:R},{content:fm(totIn),styles:R},{content:fm(totOut),styles:R},{content:fm(totIn-totOut),styles:R},{content:fm(last.ak),styles:R}]]});
+    y=after(doc);
+    y=h(doc,y,"D. Rekap Pemasukan & Pengeluaran per Akun (Setahun)"); y=tabelAkun(doc,y,TRX);
+    ttd(doc,y+4,"........ "+tahun);
+    foot(doc); doc.save("Laporan-Keuangan-Masjid-Sholahuddin-"+(TAHUN_TUTUP?"Akhir-Tahun-":"Tahunan-Sementara-")+tahun+".pdf");
+  }
+  function run(btn,fn){ btn.onclick=function(){ msg.textContent=""; if(!ok()) return; btn.disabled=true;
+    try{ fn(); msg.textContent="PDF berhasil dibuat."; }catch(e){ msg.textContent="Gagal membuat PDF: "+e.message; } btn.disabled=false; }; }
+  run(document.getElementById("dlBtnBulan"),()=>bulanan(selB.value));
+  run(document.getElementById("dlBtnTahun"),tahunan);
+  const arsipLain=ARSIP.filter(t=>t!==TAHUN); // tahun berjalan tidak perlu tombol arsip
+  if(arsipLain.length){ document.getElementById("dlArsip").style.display="";
+    document.getElementById("dlArsipList").innerHTML=arsipLain.slice().sort().reverse().map(t=>'<a class="arsipBtn" href="arsip/'+t+'.html">Laporan '+t+'</a>').join(" "); }
+})();
+</script>
+<script>
+// menu: satu halaman per tampilan
+(function(){
+  const links=[...document.querySelectorAll("#menu a")];
+  const ids=links.map(a=>a.getAttribute("href").slice(1));
+  function show(){
+    let id=location.hash.slice(1); if(ids.indexOf(id)<0) id=ids[0];
+    ids.forEach((x,k)=>{
+      document.getElementById(x).classList.toggle("on",x===id);
+      links[k].classList.toggle("active",x===id);
+    });
+    if(window.Chart && Chart.instances){ Object.values(Chart.instances).forEach(c=>{try{c.resize();}catch(e){}}); }
+    window.scrollTo(0,0);
+    hit("/"+id);
+  }
+  // hitung kunjungan per menu (GoatCounter), tunggu skrip termuat
+  function hit(path,n){
+    n=n||0;
+    if(window.goatcounter && window.goatcounter.count){ try{ window.goatcounter.count({path:path}); }catch(e){} }
+    else if(n<20){ setTimeout(()=>hit(path,n+1),500); }
+  }
+  const cb=document.getElementById("rekCopy");
+  if(cb) cb.onclick=function(){
+    const t=document.getElementById("rekNo").textContent.trim();
+    const done=()=>{cb.textContent="Tersalin ✓"; setTimeout(()=>cb.textContent="Salin nomor rekening",2000);};
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>{});
+    else { const a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy"); done();}catch(e){} a.remove(); }
+  };
+  // tampilkan total kunjungan (counter publik GoatCounter)
+  fetch("https://dkm.goatcounter.com/counter/TOTAL.json").then(r=>r.ok?r.json():null).then(j=>{
+    if(j && j.count){ document.getElementById("hits").textContent=j.count; document.getElementById("hitsWrap").style.display=""; }
+  }).catch(()=>{});
+  addEventListener("hashchange",show); show();
+})();
+</script>
+</body>
+</html>
